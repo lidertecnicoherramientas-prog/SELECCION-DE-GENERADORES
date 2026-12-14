@@ -224,23 +224,32 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
 }
 
 .catalogo-grid{
-    display:grid; grid-template-columns:repeat(auto-fill, minmax(165px,1fr)); gap:14px;
-    margin:14px 0 22px; max-height:360px; overflow-y:auto; padding:4px 2px;
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(175px,1fr)); gap:14px;
+    margin:14px 0 22px; max-height:380px; overflow-y:auto; padding:6px 4px;
 }
 .herramienta-card{
     border:1px solid var(--border); border-radius:var(--radius-sm); background:#fafbfd;
     padding:14px 12px; text-align:center; cursor:pointer; position:relative;
+    display:flex; flex-direction:column; justify-content:space-between;
     transition:border-color .15s, box-shadow .15s, transform .1s;
 }
 .herramienta-card:hover{border-color:var(--blue-400); box-shadow:var(--shadow-card); transform:translateY(-2px);}
-.herramienta-card .icono{font-size:1.7em; margin-bottom:4px;}
+.herramienta-card .icono{font-size:1.5em; margin-bottom:4px;}
 .herramienta-card .marca-tag{
-    display:inline-block; font-size:.68em; font-weight:800; padding:2px 8px;
-    border-radius:12px; background:var(--blue-100); color:var(--blue-600); margin-bottom:4px;
+    display:inline-block; font-size:.68em; font-weight:800; padding:2px 9px;
+    border-radius:12px; background:var(--blue-100); color:var(--blue-600); margin:0 auto 6px;
 }
-.herramienta-card .ref{font-size:.82em; font-weight:800; color:var(--text-navy); letter-spacing:.4px;}
-.herramienta-card .nombre{font-size:.78em; font-weight:600; color:var(--text-gray); margin:3px 0 5px; line-height:1.25;}
-.herramienta-card .meta{font-size:.72em; color:var(--text-muted); margin-bottom:4px;}
+.herramienta-card .ref-box{
+    background:var(--navy-900); color:var(--white);
+    padding:5px 8px; border-radius:6px; margin:2px 0 6px;
+    font-size:.92em; font-weight:800; letter-spacing:.5px;
+}
+.herramienta-card .ref-label{
+    font-size:.65em; font-weight:600; color:#8fb8e8; display:block; text-transform:uppercase;
+}
+.herramienta-card .nombre{font-size:.78em; font-weight:600; color:var(--text-navy); margin:2px 0 5px; line-height:1.25;}
+.herramienta-card .meta{font-size:.72em; color:var(--text-gray); margin-bottom:5px; line-height:1.35;}
+.herramienta-card .compat-gens{font-size:.7em; color:var(--text-muted); margin-bottom:5px;}
 .herramienta-card .w{font-size:.78em; font-weight:700; color:var(--blue-600);}
 .herramienta-card .badge-cant{
     position:absolute; top:-6px; right:-6px; background:var(--blue-500); color:#fff;
@@ -499,7 +508,7 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
                                 <button type="button" class="marca-chip" data-marca="FURIUS">FURIUS</button>
                                 <button type="button" class="marca-chip" data-marca="ELITE">ELITE</button>
                                 <button type="button" class="marca-chip" data-marca="SWEISS">SWEISS</button>
-                                <input type="text" id="buscarSoldador" class="catalogo-search" placeholder="Buscar referencia (ej: FW160, ARC160...)">
+                                <input type="text" id="buscarSoldador" class="catalogo-search" placeholder="Buscar referencia de soldador (ej: FW160, ARC160...)">
                             </div>
 
                             <div class="catalogo-grid" id="catalogoGrid"></div>
@@ -510,7 +519,7 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
                                     <thead>
                                         <tr>
                                             <th>Marca</th>
-                                            <th>Ref.</th>
+                                            <th>Ref. Soldador</th>
                                             <th>Electrodo / Conexión</th>
                                             <th>Pot. ref. (W)</th>
                                             <th>Cant.</th>
@@ -744,10 +753,12 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
 document.addEventListener('DOMContentLoaded', () => {
 
     /* ==================================================================
-       1. ENLACES DE SOLO LECTURA (CSV PÚBLICO DE GOOGLE SHEETS)
+       1. ENLACES CORREGIDOS A CADA DOCUMENTO DE GOOGLE SHEETS
        ================================================================== */
-    const URL_FUENTE_1_GENERADORES = 'https://docs.google.com/spreadsheets/d/1MOAVM6M9Ib4gFggBK3MVDIH9_gHANOS9TdOJkLfE91o/gviz/tq?tqx=out:csv';
-    const URL_FUENTE_2_SOLDADORES  = 'https://docs.google.com/spreadsheets/d/1R60lEpmG1WcxFU4dinOEkcE0BVGepPgjaaOiBCbXZeU/gviz/tq?tqx=out:csv';
+    // Documento "Generadores" (Cols A–L)
+    const URL_FUENTE_1_GENERADORES = 'https://docs.google.com/spreadsheets/d/1R60lEpmG1WcxFU4dinOEkcE0BVGepPgjaaOiBCbXZeU/gviz/tq?tqx=out:csv';
+    // Documento "SOLDADORES COMPATIBLES" (Cols A–F)
+    const URL_FUENTE_2_SOLDADORES  = 'https://docs.google.com/spreadsheets/d/1MOAVM6M9Ib4gFggBK3MVDIH9_gHANOS9TdOJkLfE91o/gviz/tq?tqx=out:csv';
 
     /* ==================================================================
        MODALES
@@ -851,7 +862,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function extraerWatts(valor) {
         const txt = norm(valor).replace(/,/g, '.');
-        // Si tiene formato de miles tipo "3.000" o "11.000 W" sin kW/kVA
         if (!txt.includes('kw') && !txt.includes('kva') && /^\d{1,3}(\.\d{3})+$/.test(txt.replace(/[^0-9.]/g, ''))) {
             return parseInt(txt.replace(/[^0-9]/g, ''), 10) || 0;
         }
@@ -873,7 +883,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function parsearListaReferencias(celda) {
         const invalidos = new Set(['', 'n/a', 'na', 'no aplica', 'ninguno', 'ninguna', '-', '--', '0']);
         return String(celda || '')
-            .split(/[\n,;\/|•]+/)
+            .split(/[\n,;|•]+/)
             .map(s => s.trim())
             .filter(s => !invalidos.has(norm(s)));
     }
@@ -939,24 +949,23 @@ document.addEventListener('DOMContentLoaded', () => {
             const colA = String(row[0] || '').trim();
             if (!colA) continue;
 
-            // Omitir fila de encabezados si existe
             const colANorm = norm(colA);
             const colDNorm = norm(row[3] || '');
             if (colANorm.includes('referencia') || colANorm === 'generador' || colDNorm.includes('nominal')) {
                 continue;
             }
 
-            const colB = String(row[1] || '').trim(); // Inverter o convencional
-            const colC = String(row[2] || '').trim(); // Tipo de combustible
-            const colD = String(row[3] || '').trim(); // Potencia nominal
-            const colE = String(row[4] || '').trim(); // Potencia Max
-            const colF = String(row[5] || '').trim(); // MOTOR HP/ CC
-            const colG = String(row[6] || '').trim(); // Voltaje de salida
-            const colH = String(row[7] || '').trim(); // Tiempo de autonomia
-            const colI = String(row[8] || '').trim(); // Capacidad de tanque
-            const colJ = String(row[9] || '').trim(); // Nivel de ruido
-            const colK = String(row[10] || '').trim(); // Peso
-            const colL = String(row[11] || '').trim(); // RPM/Tiempos
+            const colB = String(row[1] || '').trim();
+            const colC = String(row[2] || '').trim();
+            const colD = String(row[3] || '').trim();
+            const colE = String(row[4] || '').trim();
+            const colF = String(row[5] || '').trim();
+            const colG = String(row[6] || '').trim();
+            const colH = String(row[7] || '').trim();
+            const colI = String(row[8] || '').trim();
+            const colJ = String(row[9] || '').trim();
+            const colK = String(row[10] || '').trim();
+            const colL = String(row[11] || '').trim();
 
             const techNorm = norm(colB);
             const inversor = techNorm.includes('invert') || techNorm.includes('invers');
@@ -988,7 +997,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 peso: colK,
                 rpmTiempos: colL,
                 imagenUrl: `./imagenes/${colA}.jpg`,
-                // Campos que se completarán con el cruce de "SOLDADORES COMPATIBLES"
                 diametrosElectrodo: [],
                 conexiones: [],
                 soldadoresFurius: [],
@@ -1023,10 +1031,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const colA = String(row[0] || '').trim();
             if (!colA) continue;
 
-            // Omitir fila de encabezados si existe
             const colANorm = norm(colA);
             const colDNorm = norm(row[3] || '');
-            if (colANorm.includes('referencia') || colANorm === 'generador' || colDNorm === 'furius') {
+            if (colANorm.includes('referencia') || colANorm === 'generador' || colDNorm.includes('furius')) {
                 continue;
             }
 
@@ -1106,8 +1113,19 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const [csv1, csv2] = await Promise.all([res1.text(), res2.text()]);
-            const gensLeidos = procesarGeneradores(parseCSV(csv1));
-            const datosSoldadores = procesarSoldadoresCompatibles(parseCSV(csv2));
+            let rowsGen  = parseCSV(csv1);
+            let rowsSold = parseCSV(csv2);
+
+            // Autodetección de seguridad por encabezados (evita que vuelvan a cruzarse)
+            const head1 = (rowsGen[0] || []).map(norm).join(' ');
+            const head2 = (rowsSold[0] || []).map(norm).join(' ');
+            if ((head1.includes('electrodo') || head1.includes('furius')) &&
+                (head2.includes('combustible') || head2.includes('nominal'))) {
+                [rowsGen, rowsSold] = [rowsSold, rowsGen];
+            }
+
+            const gensLeidos      = procesarGeneradores(rowsGen);
+            const datosSoldadores = procesarSoldadoresCompatibles(rowsSold);
 
             if (gensLeidos.length > 0) {
                 generadores = gensLeidos.map(g => {
@@ -1126,7 +1144,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (datosSoldadores.catalogoSoldadores.length > 0) {
                 herramientas = datosSoldadores.catalogoSoldadores.map(s => {
-                    // Potencia mínima de los generadores compatibles con este soldador
                     const potsCompatibles = s.generadoresCompatibles
                         .map(refG => generadores.find(g => g.ref.toUpperCase() === refG.toUpperCase()))
                         .filter(Boolean)
@@ -1145,10 +1162,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     };
                 });
 
-                avisoCatalogo.innerHTML = `✅ Base sincronizada: <strong>${generadores.length} generadores</strong> y <strong>${herramientas.length} soldadores compatibles</strong> (FURIUS, ELITE y SWEISS).`;
+                avisoCatalogo.innerHTML = `✅ Base sincronizada: <strong>${generadores.length} generadores</strong> y <strong>${herramientas.length} referencias de soldadores</strong> (FURIUS, ELITE y SWEISS).`;
                 renderCatalogo();
             } else {
-                avisoCatalogo.innerHTML = 'ℹ️ Base de generadores cargada, pero no se encontraron soldadores en la hoja de compatibilidad.';
+                avisoCatalogo.innerHTML = 'ℹ️ Base de generadores cargada, pero no se encontraron referencias de soldadores en la hoja de compatibilidad.';
             }
         } catch (err) {
             console.error('Error leyendo Google Sheets:', err);
@@ -1199,7 +1216,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ==================================================================
-       RENDER: tarjetas del catálogo de soldadores
+       RENDER: tarjetas del catálogo de soldadores (con referencia destacada)
        ================================================================== */
     function renderCatalogo() {
         catalogoGrid.innerHTML = '';
@@ -1208,7 +1225,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const pasaMarca = filtroMarcaActual === 'TODAS' || h.marca === filtroMarcaActual;
             const pasaTexto = !textoBusquedaSoldador ||
                 norm(h.ref).includes(textoBusquedaSoldador) ||
-                norm(h.marca).includes(textoBusquedaSoldador);
+                norm(h.marca).includes(textoBusquedaSoldador) ||
+                norm(h.electrodos).includes(textoBusquedaSoldador) ||
+                h.generadoresCompatibles.some(g => norm(g).includes(textoBusquedaSoldador));
             return pasaMarca && pasaTexto;
         });
 
@@ -1219,18 +1238,26 @@ document.addEventListener('DOMContentLoaded', () => {
             const seleccionada = herramientasSeleccionadas.find(s => s.id === h.id);
             const badge = seleccionada ? `<span class="badge-cant">${seleccionada.cantidad}</span>` : '';
             const metaInfo = [
-                h.electrodos ? `Electrodo: ${h.electrodos}` : '',
-                h.conexiones ? `Conexión: ${h.conexiones}` : ''
-            ].filter(Boolean).join(' • ');
+                h.electrodos ? `Electrodo: <strong>${h.electrodos}</strong>` : '',
+                h.conexiones ? `Conexión: <strong>${h.conexiones}</strong>` : ''
+            ].filter(Boolean).join('<br>');
 
             card.innerHTML = `
-                ${badge}
-                <div class="icono">⚡</div>
-                <span class="marca-tag">${h.marca}</span>
-                <div class="ref">${h.ref}</div>
-                <div class="nombre">${h.nombre}</div>
-                ${metaInfo ? `<div class="meta">${metaInfo}</div>` : ''}
-                <div class="w">Desde ${h.potenciaNominal.toLocaleString('es-CO')} W</div>
+                <div>
+                    ${badge}
+                    <div class="icono">⚡</div>
+                    <span class="marca-tag">${h.marca}</span>
+                    <div class="ref-box">
+                        <span class="ref-label">Referencia</span>
+                        ${h.ref}
+                    </div>
+                    <div class="nombre">${h.nombre}</div>
+                    ${metaInfo ? `<div class="meta">${metaInfo}</div>` : ''}
+                </div>
+                <div>
+                    ${h.generadoresCompatibles.length > 0 ? `<div class="compat-gens">Gen: ${h.generadoresCompatibles.join(', ')}</div>` : ''}
+                    <div class="w">Desde ${h.potenciaNominal.toLocaleString('es-CO')} W</div>
+                </div>
             `;
             card.addEventListener('click', () => agregarHerramienta(h.id));
             catalogoGrid.appendChild(card);
@@ -1280,7 +1307,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const fila = document.createElement('tr');
                 fila.innerHTML = `
                     <td><strong>${item.marca}</strong></td>
-                    <td>${item.ref}</td>
+                    <td><strong>${item.ref}</strong></td>
                     <td>${detalle}</td>
                     <td>${item.potenciaNominal.toLocaleString('es-CO')}</td>
                     <td>
@@ -1418,7 +1445,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const potenciaRequerida = enModoCatalogo ? potenciaUser : (potenciaUser * factorPotencia);
         const reduccionFactor = Math.max(0, 1 - (porcentajeReduccion / 100));
 
-        // Evaluar todos los generadores
         const evaluados = generadores.map(gen => {
             const potenciaEfectiva = Math.round(gen.potencia * reduccionFactor);
 
@@ -1427,7 +1453,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const matchHoras = gen.horas >= horasReq;
             const matchPotencia = potenciaEfectiva >= potenciaRequerida;
 
-            // Verificación contra la matriz "SOLDADORES COMPATIBLES" (Cols D, E, F)
             let matchMatriz = true;
             if (enModoCatalogo) {
                 const refsMatriz = (gen.soldadores || []).map(s => s.toUpperCase());
@@ -1451,7 +1476,6 @@ document.addEventListener('DOMContentLoaded', () => {
             };
         });
 
-        // Ordenar: primero los APTOS (de menor a mayor potencia efectiva para eficiencia de costo), luego los NO APTOS
         evaluados.sort((a, b) => {
             if (a.esApto !== b.esApto) return a.esApto ? -1 : 1;
             return a.potenciaEfectiva - b.potenciaEfectiva;
