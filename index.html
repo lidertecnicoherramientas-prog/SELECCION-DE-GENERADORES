@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Selector de Generadores Elite</title>
+<title>Selector de Generadores Elite | Ujueta</title>
 
-<!-- Tipografía: Poppins para títulos/branding -->
+<!-- Tipografía: Poppins -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
@@ -41,6 +41,8 @@
 
     --success:#16a34a;
     --success-bg:#e8f9ef;
+    --warning:#d97706;
+    --warning-bg:#fef3c7;
     --danger:#e0463c;
     --danger-bg:#fdeceb;
 
@@ -65,7 +67,6 @@ body{
 img{max-width:100%;display:block;}
 a{text-decoration:none;color:inherit;}
 h1,h2,h3,h4{font-family:var(--font-display);margin:0;}
-.wrap{max-width:var(--max-width);margin:0 auto;padding:0 32px;}
 
 /* ======================================================================
    2. ENCABEZADO / NAVEGACIÓN
@@ -108,11 +109,11 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0;}
     position:relative; overflow:hidden;
 }
 .hero-inner{
-    max-width:var(--max-width); margin:0 auto; padding:60px 32px 50px;
-    display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center;
+    max-width:var(--max-width); margin:0 auto; padding:54px 32px 46px;
+    display:grid; grid-template-columns:1.15fr 1fr; gap:40px; align-items:center;
 }
 .hero-text h1{
-    color:var(--white); font-weight:800; font-size:2.9em; line-height:1.12;
+    color:var(--white); font-weight:800; font-size:2.8em; line-height:1.12;
     text-transform:uppercase;
 }
 .hero-text h1 .accent{
@@ -120,17 +121,27 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0;}
     -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 .hero-sub{
-    margin-top:18px; color:#cfe1f5; font-size:1.08em; line-height:1.5;
-    display:flex; gap:14px; max-width:460px;
+    margin-top:18px; color:#cfe1f5; font-size:1.06em; line-height:1.5;
+    display:flex; gap:14px; max-width:500px;
 }
 .hero-sub .bar{flex:0 0 4px; background:var(--blue-500); border-radius:4px;}
-.hero-media{position:relative; min-height:260px;}
+.sync-pill{
+    display:inline-flex; align-items:center; gap:8px; margin-top:20px;
+    padding:7px 14px; border-radius:20px; font-size:.82em; font-weight:600;
+    background:rgba(255,255,255,.08); color:#cfe1f5; border:1px solid rgba(255,255,255,.15);
+}
+.sync-dot{width:8px; height:8px; border-radius:50%; background:#f59e0b;}
+.sync-dot.ok{background:#22c55e;}
+.sync-dot.err{background:#ef4444;}
+
+.hero-media{position:relative; min-height:240px;}
 .hero-media img{border-radius:var(--radius-md); width:100%; object-fit:cover;}
 .hero-media-fallback{
-    display:none; align-items:center; justify-content:center;
-    height:260px; border-radius:var(--radius-md);
-    background:rgba(255,255,255,.06); border:1px dashed rgba(255,255,255,.25);
-    color:#9fb7d4; font-size:1.1em; padding:16px; text-align:center;
+    display:none; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    height:240px; border-radius:var(--radius-md);
+    background:linear-gradient(145deg, rgba(47,143,255,.14), rgba(255,255,255,.04));
+    border:1px solid rgba(79,168,255,.3);
+    color:#cfe1f5; font-size:.98em; padding:20px; text-align:center;
 }
 .hero-tagline{
     background:var(--blue-500); color:var(--white);
@@ -194,7 +205,7 @@ input[type="number"], input[type="text"], select{
     font-size:1em; font-family:var(--font-text); color:var(--text-navy);
 }
 input[type="number"]:focus, input[type="text"]:focus, select:focus{outline:2px solid var(--blue-400); outline-offset:1px;}
-input[readonly]{background:#eaf1fb; color:var(--text-gray);}
+input[readonly]{background:#eaf1fb; color:var(--text-gray); font-weight:700;}
 
 .info-icon{
     width:22px; height:22px; background:var(--blue-500); color:var(--white);
@@ -218,7 +229,7 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
 }
 .pill input{accent-color:var(--blue-500); width:17px; height:17px; margin:0;}
 .pill:has(input:checked){border-color:var(--blue-500); background:var(--blue-100); color:var(--text-navy);}
-.pill-group.three .pill{min-width:100px;}
+.pill-group.four .pill{min-width:125px;}
 
 .modo-toggle{display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
 .modo-btn{
@@ -266,6 +277,9 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
     display:inline-block; font-size:.68em; font-weight:800; padding:2px 9px;
     border-radius:12px; background:var(--blue-100); color:var(--blue-600); margin:0 auto 6px;
 }
+.herramienta-card .marca-tag.compresor{
+    background:var(--warning-bg); color:var(--warning);
+}
 .herramienta-card .ref-box{
     background:var(--navy-900); color:var(--white);
     padding:5px 8px; border-radius:6px; margin:2px 0 6px;
@@ -278,6 +292,7 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
 .herramienta-card .meta{font-size:.72em; color:var(--text-gray); margin-bottom:5px; line-height:1.35;}
 .herramienta-card .compat-gens{font-size:.7em; color:var(--text-muted); margin-bottom:5px;}
 .herramienta-card .w{font-size:.82em; font-weight:800; color:var(--blue-600);}
+.herramienta-card .hp-sub{font-size:.7em; font-weight:600; color:var(--text-gray); display:block; margin-top:2px;}
 .herramienta-card .badge-cant{
     position:absolute; top:-6px; right:-6px; background:var(--blue-500); color:#fff;
     font-size:.72em; font-weight:800; width:22px; height:22px; border-radius:50%;
@@ -303,8 +318,14 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
 }
 .tabla-vacia{color:var(--text-muted); font-size:.88em; font-style:italic; margin:6px 0 0;}
 
+.check-inline{
+    display:flex; align-items:center; gap:8px; font-size:.86em; font-weight:600;
+    color:var(--text-gray); margin-top:12px; cursor:pointer;
+}
+.check-inline input{accent-color:var(--blue-600); width:16px; height:16px;}
+
 .btn-cta{
-    width:100%; margin-top:28px; padding:17px 22px; border:none; border-radius:var(--radius-sm);
+    width:100%; margin-top:24px; padding:17px 22px; border:none; border-radius:var(--radius-sm);
     background:linear-gradient(90deg, var(--blue-600), var(--blue-500)); color:var(--white);
     font-size:1.02em; font-weight:800; letter-spacing:.3px; cursor:pointer;
     display:flex; align-items:center; justify-content:center; gap:10px;
@@ -327,17 +348,17 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
 }
 .summary-row{
     display:flex; justify-content:space-between; align-items:center;
-    padding:13px 0; border-bottom:1px solid rgba(255,255,255,.08); font-size:.95em; color:#c7d9ee;
+    padding:12px 0; border-bottom:1px solid rgba(255,255,255,.08); font-size:.93em; color:#c7d9ee;
 }
-.summary-row strong{color:var(--white); font-size:1.08em;}
+.summary-row strong{color:var(--white); font-size:1.05em;}
 .summary-row.highlight{
-    background:var(--blue-600); margin-top:8px; padding:16px 16px; border-radius:var(--radius-sm);
+    background:var(--blue-600); margin-top:10px; padding:16px 16px; border-radius:var(--radius-sm);
     border-bottom:none; color:var(--white);
 }
-.summary-row.highlight strong{font-size:1.35em;}
+.summary-row.highlight strong{font-size:1.3em;}
 .summary-note{
     margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,255,255,.08);
-    display:flex; gap:10px; font-size:.84em; color:#9fb7d4; line-height:1.4;
+    display:flex; gap:10px; font-size:.83em; color:#9fb7d4; line-height:1.45;
 }
 @media (max-width:980px){
     .config-grid{grid-template-columns:1fr;}
@@ -349,7 +370,12 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
    5. RESULTADOS (análisis de generadores compatibles)
    ====================================================================== */
 #resultado{max-width:var(--max-width); margin:0 auto; padding:0 32px 10px; display:none;}
-#resultado h2{font-size:1.5em; margin:50px 0 20px;}
+.resultados-header{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    gap:14px; margin:50px 0 20px;
+}
+.resultados-header h2{font-size:1.5em; margin:0;}
+
 .card{
     margin-bottom:20px; padding:24px; background:var(--white);
     border:1px solid var(--border); border-radius:var(--radius-md); box-shadow:var(--shadow-card);
@@ -358,14 +384,31 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
 .card-header{display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;}
 .card img{max-width:130px; height:auto; border-radius:10px;}
 .card-body{flex:1; min-width:260px;}
-.card h3{font-size:1.2em; margin-bottom:8px; color:var(--text-navy);}
+.card-title-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;}
+.card h3{font-size:1.2em; color:var(--text-navy);}
+.badge-tipo-equipo{
+    font-size:.72em; font-weight:800; padding:3px 10px; border-radius:14px;
+    background:var(--blue-100); color:var(--blue-600); text-transform:uppercase;
+}
+
 .specs-grid{
-    display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(215px, 1fr));
     gap:8px 16px; margin:12px 0; padding:12px 14px;
     background:#f8fafc; border-radius:var(--radius-sm); border:1px solid var(--border);
     font-size:.88em; color:var(--text-gray);
 }
 .specs-grid div strong{color:var(--text-navy);}
+.dato-faltante{color:var(--warning); font-weight:600; font-style:italic;}
+
+/* Barra de carga operativa */
+.load-meter{
+    margin:10px 0 6px; padding:10px 14px; border-radius:var(--radius-sm);
+    background:#f4f7fb; border:1px solid var(--border); font-size:.84em;
+}
+.load-meter-top{display:flex; justify-content:space-between; font-weight:700; margin-bottom:6px;}
+.load-bar{height:8px; background:#dde4ec; border-radius:6px; overflow:hidden;}
+.load-bar-fill{height:100%; border-radius:6px; transition:width .3s;}
+
 .soldadores-box{
     margin-top:10px; padding:10px 14px; background:#f2f7fd;
     border-radius:var(--radius-sm); border:1px solid #d5e6fb; font-size:.86em;
@@ -454,7 +497,7 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
 }
 .modal-content{
     background:var(--white); color:var(--text-navy); padding:30px 32px; border-radius:var(--radius-lg);
-    max-width:580px; width:100%; box-shadow:var(--shadow-lg); max-height:85vh; overflow-y:auto;
+    max-width:600px; width:100%; box-shadow:var(--shadow-lg); max-height:85vh; overflow-y:auto;
 }
 .modal-content h3{color:var(--navy-900); margin-bottom:14px;}
 .modal-content p, .modal-content li{color:var(--text-gray); line-height:1.5;}
@@ -486,12 +529,19 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
     <div class="hero-inner">
         <div class="hero-text">
             <h1>ENCUENTRA EL <span class="accent">GENERADOR IDEAL</span> PARA TU TRABAJO</h1>
-            <p class="hero-sub"><span class="bar"></span>Selecciona según la potencia de tus equipos, la altitud y las condiciones de operación.</p>
+            <p class="hero-sub"><span class="bar"></span>Selecciona según la potencia de tus equipos, la altitud real de operación y las pruebas técnicas de soldadura.</p>
+            <div class="sync-pill" id="estadoSyncGlobal">
+                <span class="sync-dot" id="syncDot"></span>
+                <span id="syncTexto">Sincronizando bases de datos en Google Drive...</span>
+            </div>
         </div>
         <div class="hero-media">
             <img src="./imagenes/hero-generador.jpg" alt="Generador Elite"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="hero-media-fallback">🔌 Agrega aquí la imagen del generador (./imagenes/hero-generador.jpg)</div>
+            <div class="hero-media-fallback">
+                <strong style="font-size:1.15em; color:#fff;">⚡ ELITE ENERGY</strong>
+                <span>Dimensionamiento técnico por altitud (msnm), factor de arranque y compatibilidad de soldadura.</span>
+            </div>
         </div>
     </div>
     <div class="hero-tagline">Potencia confiable. Trabajo sin límites.</div>
@@ -514,7 +564,7 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
             <form id="formulario">
                 <div class="form-grid">
 
-                    <!-- Campo 1: Potencia / Catálogo de herramientas / Catálogo de soldadores -->
+                    <!-- Campo 1: Potencia / Catálogo de herramientas y compresores / Catálogo de soldadores -->
                     <div class="field-group span-2" id="fieldPotencia">
                         <label for="potencia">Potencia de los equipos (W) o selección desde catálogo
                             <span class="info-icon" id="infoPotencia" title="Cómo calcular vatios">i</span>
@@ -532,14 +582,14 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
                             <input type="number" id="potencia" min="1" max="1000000" required placeholder="Ej: 3000">
                         </div>
 
-                        <!-- PANEL B: Cálculo por catálogo de herramienta (PDF alámbricas) -->
+                        <!-- PANEL B: Cálculo por catálogo de herramienta y compresores (PDF) -->
                         <div class="modo-panel" id="modoHerramientas" style="display:none;">
                             <div class="explicacion" id="avisoHerramientasPdf">
-                                ⏳ Leyendo catálogo PDF de herramientas alámbricas (consumo en W)...
+                                ⏳ Leyendo catálogo PDF (compresores pág. 44–46 en HP→W y herramientas alámbricas pág. 66–85 en W)...
                             </div>
 
                             <div class="catalogo-filtros">
-                                <input type="text" id="buscarHerramientaAlambrica" class="catalogo-search" placeholder="Buscar referencia o herramienta alámbrica (ej: pulidora, taladro, AG900...)">
+                                <input type="text" id="buscarHerramientaAlambrica" class="catalogo-search" placeholder="Buscar referencia, compresor o herramienta alámbrica (ej: compresor, pulidora, taladro...)">
                                 <label class="btn-pdf-upload" title="Cargar archivo PDF localmente si aún no está en GitHub">
                                     📄 Cargar PDF catálogo
                                     <input type="file" id="inputPdfHerramientas" accept="application/pdf" style="display:none;">
@@ -549,12 +599,12 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
                             <div class="catalogo-grid" id="herramientasGrid"></div>
 
                             <div class="tabla-conjunta-wrap">
-                                <h4>Herramientas alámbricas seleccionadas</h4>
+                                <h4>Equipos seleccionados del catálogo</h4>
                                 <table class="tabla-conjunta">
                                     <thead>
                                         <tr>
                                             <th>Referencia</th>
-                                            <th>Herramienta alámbrica</th>
+                                            <th>Equipo / Herramienta</th>
                                             <th>Consumo (W)</th>
                                             <th>Cant.</th>
                                             <th>Subtotal (W)</th>
@@ -564,14 +614,19 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
                                     <tbody id="tablaHerramientasBody"></tbody>
                                     <tfoot>
                                         <tr>
-                                            <td colspan="4">Suma total de consumo (W)</td>
+                                            <td colspan="4">Suma nominal de equipos conectados (W)</td>
                                             <td id="totalHerramientasW">0 W</td>
                                             <td></td>
                                         </tr>
                                     </tfoot>
                                 </table>
-                                <p class="tabla-vacia" id="tablaHerramientasVacia">Aún no has seleccionado herramientas. Haz clic sobre una referencia del catálogo para sumar su potencia en W.</p>
+                                <p class="tabla-vacia" id="tablaHerramientasVacia">Aún no has seleccionado equipos. Haz clic sobre una referencia del catálogo para sumar su potencia en W.</p>
                             </div>
+
+                            <label class="check-inline" title="Aplica el factor de arranque solo al equipo de mayor potencia y 1.2x al resto (si hay factor seleccionado)">
+                                <input type="checkbox" id="chkArranqueEscalonado" checked>
+                                Arranque escalonado (recomendado): aplicar pico de arranque solo al equipo mayor y 1.2x a los demás.
+                            </label>
                         </div>
 
                         <!-- PANEL C: Catálogo de soldadores desde Google Sheets -->
@@ -586,7 +641,7 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
                                 <button type="button" class="marca-chip" data-marca="FURIUS">FURIUS</button>
                                 <button type="button" class="marca-chip" data-marca="ELITE">ELITE</button>
                                 <button type="button" class="marca-chip" data-marca="SWEISS">SWEISS</button>
-                                <input type="text" id="buscarSoldador" class="catalogo-search" placeholder="Buscar referencia de soldador (ej: FW160, ARC160...)">
+                                <input type="text" id="buscarSoldador" class="catalogo-search" placeholder="Buscar referencia de soldador (ej: FW182CEL, SI6140DV, SWA153N...)">
                             </div>
 
                             <div class="catalogo-grid" id="catalogoGrid"></div>
@@ -608,9 +663,8 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
                                 <p class="tabla-vacia" id="tablaVacia">Selecciona una referencia de soldador arriba para ver inmediatamente qué generadores son funcionales.</p>
                             </div>
 
-                            <!-- Comentario solicitado al final de la sección de soldadores -->
                             <div class="nota-bogota">
-                                ℹ️ Estos equipos fueron testeados en Bogotá DC.
+                                ℹ️ Estos equipos fueron testeados en Bogotá DC (2.640 msnm).
                             </div>
                         </div>
                     </div>
@@ -622,17 +676,54 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
                         </label>
                         <select id="ciudad" required>
                             <option value="">Selecciona tu ciudad...</option>
-                            <option value="bogota" selected>Bogotá</option>
-                            <option value="medellin">Medellín</option>
-                            <option value="cali">Cali</option>
-                            <option value="bucaramanga">Bucaramanga</option>
-                            <option value="pereira">Pereira / Armenia</option>
-                            <option value="barranquilla">Barranquilla / Cartagena / Montería</option>
-                            <option value="valledupar">Valledupar</option>
-                            <option value="neiva">Neiva</option>
-                            <option value="ibague">Ibagué</option>
-                            <option value="manizales">Manizales</option>
-                            <option value="otra">Otra ciudad (ingresar altura manual)</option>
+                            <optgroup label="Colombia">
+                                <option value="bogota" selected>Bogotá (Colombia)</option>
+                                <option value="medellin">Medellín (Colombia)</option>
+                                <option value="cali">Cali (Colombia)</option>
+                                <option value="bucaramanga">Bucaramanga (Colombia)</option>
+                                <option value="pereira">Pereira / Armenia (Colombia)</option>
+                                <option value="barranquilla">Barranquilla / Cartagena / Montería (Colombia)</option>
+                                <option value="valledupar">Valledupar (Colombia)</option>
+                                <option value="neiva">Neiva (Colombia)</option>
+                                <option value="ibague">Ibagué (Colombia)</option>
+                                <option value="manizales">Manizales (Colombia)</option>
+                            </optgroup>
+                            <optgroup label="Costa Rica">
+                                <option value="sanjose_cr">San José (Costa Rica)</option>
+                            </optgroup>
+                            <optgroup label="Ecuador">
+                                <option value="quito">Quito (Ecuador)</option>
+                                <option value="guayaquil">Guayaquil (Ecuador)</option>
+                            </optgroup>
+                            <optgroup label="El Salvador">
+                                <option value="sansalvador">San Salvador (El Salvador)</option>
+                            </optgroup>
+                            <optgroup label="Guatemala">
+                                <option value="villanueva">Villa Nueva (Guatemala)</option>
+                            </optgroup>
+                            <optgroup label="Honduras">
+                                <option value="sanpedrosula">San Pedro Sula (Honduras)</option>
+                            </optgroup>
+                            <optgroup label="México">
+                                <option value="cdmx">Ciudad de México (México)</option>
+                                <option value="tijuana">Tijuana (México)</option>
+                                <option value="elpaso">El Paso (México)</option>
+                            </optgroup>
+                            <optgroup label="Nicaragua">
+                                <option value="managua">Managua (Nicaragua)</option>
+                            </optgroup>
+                            <optgroup label="Panamá">
+                                <option value="sanmiguelito">San Miguelito (Panamá)</option>
+                            </optgroup>
+                            <optgroup label="Puerto Rico">
+                                <option value="sanjuan_pr">San Juan (Puerto Rico)</option>
+                            </optgroup>
+                            <optgroup label="República Dominicana">
+                                <option value="santodomingo">Santo Domingo (República Dominicana)</option>
+                            </optgroup>
+                            <optgroup label="Personalizado">
+                                <option value="otra">Otra ciudad (ingresar altura manual)</option>
+                            </optgroup>
                         </select>
                         <div class="altura-badge" id="alturaBadge">⛰️ <span id="alturaValor">2.640</span> msnm</div>
                         <div id="divOtraAltura" style="display:none; margin-top:12px;">
@@ -672,7 +763,7 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
                             <option value="1.5">1.5 horas</option>
                             <option value="2">2 horas</option>
                             <option value="3">3 horas</option>
-                            <option value="4">4 horas</option>
+                            <option value="4" selected>4 horas</option>
                             <option value="5">5 horas</option>
                             <option value="6">6 horas</option>
                             <option value="8">8 horas</option>
@@ -682,11 +773,13 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
                     <div class="field-group span-2 campo-extra-config" id="grupoTipoCarga">
                         <label>Tipo de carga</label>
                         <div class="explicacion">
+                            • Sin factor de seguridad (1.0) → potencia nominal exacta, sin margen adicional<br>
                             • Resistiva (1.3) → cargas puras (luces, calentadores)<br>
                             • Mixta (2.5) → recomendado para uso combinado<br>
                             • Alto arranque (3.0) → motores con arranques muy duros
                         </div>
-                        <div class="pill-group three">
+                        <div class="pill-group four">
+                            <label class="pill"><input type="radio" name="tipoCarga" value="1.0"> Sin factor (1.0)</label>
                             <label class="pill"><input type="radio" name="tipoCarga" value="1.3"> Resistiva</label>
                             <label class="pill"><input type="radio" name="tipoCarga" value="2.5" checked> Mixta</label>
                             <label class="pill"><input type="radio" name="tipoCarga" value="3.0"> Alto arranque</label>
@@ -703,11 +796,11 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
         <aside class="summary-panel">
             <h3><span class="summary-icon">◢</span>Tu configuración</h3>
             <div id="summaryModoPotencia">
-                <div class="summary-row"><span>Potencia base:</span><strong id="sumPotencia">0 W</strong></div>
-                <div class="summary-row"><span>Factor de arranque:</span><strong id="sumFactor">2.5x</strong></div>
-                <div class="summary-row"><span>Pérdida por altura:</span><strong id="sumPerdida">+0%</strong></div>
-                <div class="summary-row highlight"><span>Energía requerida:</span><strong id="sumEnergia">0 W</strong></div>
-                <div class="summary-note">ℹ️ Esta es la potencia mínima estimada para tu condición de trabajo (cálculo informativo en vivo).</div>
+                <div class="summary-row"><span>Potencia base equipos:</span><strong id="sumPotencia">0 W</strong></div>
+                <div class="summary-row"><span>Demanda con factor:</span><strong id="sumDemandaArranque">0 W</strong></div>
+                <div class="summary-row"><span>Pérdida por altura:</span><strong id="sumPerdida">-26%</strong></div>
+                <div class="summary-row highlight"><span>Potencia mín. en origen:</span><strong id="sumEnergia">0 W</strong></div>
+                <div class="summary-note">ℹ️ Esta es la potencia nominal mínima a nivel del mar necesaria para compensar el factor de carga y la pérdida por altura.</div>
             </div>
             <div id="summaryModoSoldador" style="display:none;">
                 <div class="summary-row"><span>Soldador(es) elegidos:</span><strong id="sumSoldadoresCount">0</strong></div>
@@ -723,7 +816,9 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
      RESULTADOS
      ================================================================== -->
 <div id="resultado">
-    <h2>Análisis de Modelos</h2>
+    <div class="resultados-header">
+        <h2>Análisis de Modelos</h2>
+    </div>
     <div id="analisis-container"></div>
     <div class="final-recomendacion" id="recomendacion-final"></div>
 </div>
@@ -764,9 +859,10 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
             <p><strong>Correo:</strong> <a href="mailto:lidertecnicomaquinaria@ujueta.com">lidertecnicomaquinaria@ujueta.com</a></p>
         </div>
         <div class="contacto-card principal">
-            <h3>Líder Técnico</h3>
-            <p><strong>Nombre:</strong> Sebastian Lider tec</p>
+            <h3>Líder Téc. en Maquinaria</h3>
+            <p><strong>Nombre:</strong> Sebastian</p>
             <p><strong>Teléfono:</strong> <a href="tel:+573106780448">+57 310 6780448</a></p>
+            <p><strong>Correo:</strong> <a href="mailto:lidertecnicomaquinaria@ujueta.com">lidertecnicomaquinaria@ujueta.com</a></p>
         </div>
     </div>
 
@@ -777,11 +873,6 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
             <p><strong>Nombre:</strong> Diego Florez</p>
             <p><strong>Teléfono:</strong> <a href="tel:+573102544973">+57 310 2544973</a></p>
             <p><strong>Correo:</strong> <a href="mailto:lidertecnicoherramientas@ujueta.com">lidertecnicoherramientas@ujueta.com</a></p>
-        </div>
-        <div class="contacto-card">
-            <h3>Soporte Técnico Auxiliar</h3>
-            <p><strong>Nombre:</strong> Isaac Pedreros</p>
-            <p><strong>Teléfono:</strong> <a href="tel:+573204266431">+57 320 4266431</a></p>
         </div>
     </div>
 </section>
@@ -796,9 +887,9 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
             Soporte Técnico: <a href="#contactos">ver contactos ↑</a>
         </div>
         <div class="footer-links">
-            <a href="#">Términos y condiciones</a>
-            <a href="#">Preguntas frecuentes</a>
-            <a href="#">Guía de uso</a>
+            <a href="#" id="linkTerminos">Términos y condiciones</a>
+            <a href="#" id="linkFaq">Preguntas frecuentes</a>
+            <a href="#" id="linkGuiaUso">Guía de uso</a>
         </div>
     </div>
 </footer>
@@ -808,12 +899,12 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
     <div class="modal-content">
         <span class="close" id="closeModal1">&times;</span>
         <h3>¿Cómo calcular los Vatios?</h3>
-        <p>Para hallar los vatios (que miden la potencia eléctrica), solo necesitas conocer dos datos básicos de tu aparato o circuito: la tensión y la corriente.</p>
-        <p><strong>La fórmula es muy sencilla:</strong><br><strong>Vatios = Voltios × Amperios</strong></p>
+        <p>Para hallar los vatios (que miden la potencia eléctrica), solo necesitas conocer la tensión y la corriente de la placa de tu equipo:</p>
+        <p><strong>Vatios (W) = Voltios (V) × Amperios (A)</strong></p>
         <ul>
-            <li><strong>Voltios (V):</strong> es la tensión con la que llega la electricidad (110V o 220V).</li>
-            <li><strong>Amperios (A):</strong> es la corriente que consume el equipo en operación.</li>
-            <li><strong>Vatios (W):</strong> es la potencia eléctrica resultante.</li>
+            <li><strong>Voltios (V):</strong> tensión de alimentación (110V/120V o 220V/240V).</li>
+            <li><strong>Amperios (A):</strong> corriente nominal que consume el equipo.</li>
+            <li><strong>Factor de arranque:</strong> los motores eléctricos demandan entre 2.5 y 3 veces su potencia nominal durante el encendido, o 1.0 si seleccionas sin factor de seguridad.</li>
         </ul>
     </div>
 </div>
@@ -823,17 +914,32 @@ input[readonly]{background:#eaf1fb; color:var(--text-gray);}
     <div class="modal-content">
         <span class="close" id="closeModal2">&times;</span>
         <h3>Pérdida de potencia por altura</h3>
+        <p>A mayor altitud disminuye la densidad del aire y el motor pierde eficiencia (~1 % cada 100 msnm):</p>
         <p>
-            • Barranquilla ≈ 18 m → pierde ≈0.18%<br>
-            • Bucaramanga ≈ 959 m → pierde ≈9.5%<br>
-            • Bogotá ≈ 2640 m → pierde ≈26%<br>
-            • Cali ≈ 1018 m → pierde ≈10%<br>
-            • Cartagena ≈ 2 m → pierde ≈0.02%<br>
-            • Medellín ≈ 1500 m → pierde ≈15%<br>
-            • Montería ≈ 18 m → pierde ≈0.18%<br>
-            • Valledupar ≈ 169 m → pierde ≈1.6%<br>
-            • Pereira ≈ 1411 m → pierde ≈14%
+            • San Juan / Guayaquil / Santo Domingo / Barranquilla / Tijuana / San Miguelito (3–35 m) → ~0 %<br>
+            • San Pedro Sula / Managua (83 m) → ~1 %<br>
+            • Valledupar (169 m) → ~2 %<br>
+            • Neiva (442 m) → ~4 %<br>
+            • San Salvador (658 m) → ~7 %<br>
+            • Bucaramanga / Cali (959–1.018 m) → ~10 %<br>
+            • El Paso (1.140 m) → ~11 %<br>
+            • San José CR (1.172 m) → ~12 %<br>
+            • Ibagué / Villa Nueva GT (1.285–1.330 m) → ~13 %<br>
+            • Pereira (1.411 m) → ~14 %<br>
+            • Medellín (1.495 m) → ~15 %<br>
+            • Manizales / Ciudad de México (2.150–2.240 m) → ~22 %<br>
+            • Bogotá (2.640 m) → ~26 %<br>
+            • Quito (2.850 m) → ~29 %
         </p>
+    </div>
+</div>
+
+<!-- Modal Info General Footer -->
+<div id="modalInfoGeneral" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModal3">&times;</span>
+        <h3 id="modalInfoTitulo">Guía de uso</h3>
+        <div id="modalInfoCuerpo"></div>
     </div>
 </div>
 
@@ -845,9 +951,8 @@ document.addEventListener('DOMContentLoaded', () => {
        ================================================================== */
     const URL_FUENTE_1_GENERADORES = 'https://docs.google.com/spreadsheets/d/1R60lEpmG1WcxFU4dinOEkcE0BVGepPgjaaOiBCbXZeU/gviz/tq?tqx=out:csv';
     const URL_FUENTE_2_SOLDADORES  = 'https://docs.google.com/spreadsheets/d/1MOAVM6M9Ib4gFggBK3MVDIH9_gHANOS9TdOJkLfE91o/gviz/tq?tqx=out:csv';
-
-    // Archivo PDF que subirás al repositorio de GitHub (misma carpeta que index.html)
     const URL_PDF_CATALOGO_HERRAMIENTAS = './catalogo-herramientas.pdf';
+    const MSG_DATO_FALTANTE = 'dato no digitado en la base de datos';
 
     if (window.pdfjsLib) {
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -856,65 +961,144 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ==================================================================
        MODALES
        ================================================================== */
-    const modalPotencia = document.getElementById('modalPotencia');
-    const modalUbicacion = document.getElementById('modalUbicacion');
+    const modalPotencia    = document.getElementById('modalPotencia');
+    const modalUbicacion   = document.getElementById('modalUbicacion');
+    const modalInfoGeneral = document.getElementById('modalInfoGeneral');
+    const modalInfoTitulo  = document.getElementById('modalInfoTitulo');
+    const modalInfoCuerpo  = document.getElementById('modalInfoCuerpo');
 
     document.getElementById('infoPotencia').addEventListener('click', () => modalPotencia.style.display = 'flex');
     document.getElementById('closeModal1').addEventListener('click', () => modalPotencia.style.display = 'none');
     document.getElementById('infoUbicacion').addEventListener('click', () => modalUbicacion.style.display = 'flex');
     document.getElementById('closeModal2').addEventListener('click', () => modalUbicacion.style.display = 'none');
+    document.getElementById('closeModal3').addEventListener('click', () => modalInfoGeneral.style.display = 'none');
+
     document.getElementById('navGuiaTecnica').addEventListener('click', (e) => {
         e.preventDefault();
         modalPotencia.style.display = 'flex';
     });
 
+    document.getElementById('linkGuiaUso').addEventListener('click', (e) => {
+        e.preventDefault();
+        modalInfoTitulo.textContent = 'Guía rápida de uso';
+        modalInfoCuerpo.innerHTML = `
+            <ol>
+                <li><strong>Digitar manualmente:</strong> ingresa los vatios totales de tus equipos y selecciona ciudad, calidad de energía, combustible y jornada.</li>
+                <li><strong>Catálogo de herramienta:</strong> selecciona los compresores (HP convertidos a W) y herramientas alámbricas del catálogo Elite/Furius para sumar automáticamente su consumo.</li>
+                <li><strong>Catálogo de soldadores:</strong> elige la referencia de soldador (FURIUS, ELITE o SWEISS) para validar qué generadores funcionan según las pruebas en Bogotá D.C.</li>
+            </ol>`;
+        modalInfoGeneral.style.display = 'flex';
+    });
+
+    document.getElementById('linkFaq').addEventListener('click', (e) => {
+        e.preventDefault();
+        modalInfoTitulo.textContent = 'Preguntas frecuentes';
+        modalInfoCuerpo.innerHTML = `
+            <p><strong>¿Por qué un generador de 3.000 W no entrega 3.000 W en Bogotá?</strong><br>
+            A 2.640 msnm la menor presión atmosférica reduce la potencia efectiva del motor en aproximadamente un 26 %.</p>
+            <p><strong>¿Qué diferencia hay entre Inverter y Convencional?</strong><br>
+            Los generadores Inverter entregan onda senoidal pura estable, indispensable para computadores, tarjetas electrónicas e instrumentos sensibles.</p>`;
+        modalInfoGeneral.style.display = 'flex';
+    });
+
+    document.getElementById('linkTerminos').addEventListener('click', (e) => {
+        e.preventDefault();
+        modalInfoTitulo.textContent = 'Términos técnicos de referencia';
+        modalInfoCuerpo.innerHTML = `
+            <p>Los cálculos son una guía de dimensionamiento técnico basada en las fichas oficiales de Ujueta S.A.S. y pruebas en banco en Bogotá D.C. Para cargas industriales críticas o arranques simultáneos complejos, valida con nuestro equipo de Líderes Técnicos.</p>`;
+        modalInfoGeneral.style.display = 'flex';
+    });
+
     window.addEventListener('click', (e) => {
         if (e.target === modalPotencia) modalPotencia.style.display = 'none';
         if (e.target === modalUbicacion) modalUbicacion.style.display = 'none';
+        if (e.target === modalInfoGeneral) modalInfoGeneral.style.display = 'none';
     });
 
     /* ==================================================================
-       BASE DE DATOS INICIAL (respaldo mientras cargan las hojas)
+       BASE DE DATOS INICIAL (SOLO GENERADORES — SIN MOTOSOLDADORES)
        ================================================================== */
     let generadores = [
-        { ref: '2G10i',  marca: 'Elite', tipoTexto: 'Inverter',     inversor: true,  combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 800,   potenciaMaxima: 1000,  motor: '', voltaje: '110V', autonomiaTexto: '1.5 h', horas: 1.5, tanque: '', ruido: '', peso: '', rpmTiempos: '', imagenUrl: './imagenes/2G10i.jpg',  diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
-        { ref: '2G950',  marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 900,   potenciaMaxima: 950,   motor: '', voltaje: '110V', autonomiaTexto: '1.5 h', horas: 1.5, tanque: '', ruido: '', peso: '', rpmTiempos: '', imagenUrl: './imagenes/2G950.jpg',  diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
-        { ref: '2G13',   marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 1300,  potenciaMaxima: 1500,  motor: '', voltaje: '110V', autonomiaTexto: '3 h',   horas: 3,   tanque: '', ruido: '', peso: '', rpmTiempos: '', imagenUrl: './imagenes/2G13.jpg',   diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
-        { ref: '2G15i',  marca: 'Elite', tipoTexto: 'Inverter',     inversor: true,  combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 1500,  potenciaMaxima: 1800,  motor: '', voltaje: '110V', autonomiaTexto: '2 h',   horas: 2,   tanque: '', ruido: '', peso: '', rpmTiempos: '', imagenUrl: './imagenes/2G15i.jpg',  diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
-        { ref: '2G25',   marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 2500,  potenciaMaxima: 2800,  motor: '', voltaje: '110V', autonomiaTexto: '3 h',   horas: 3,   tanque: '', ruido: '', peso: '', rpmTiempos: '', imagenUrl: './imagenes/2G25.jpg',   diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
-        { ref: '2G24i',  marca: 'Elite', tipoTexto: 'Inverter',     inversor: true,  combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 2200,  potenciaMaxima: 2400,  motor: '', voltaje: '110V', autonomiaTexto: '3 h',   horas: 3,   tanque: '', ruido: '', peso: '', rpmTiempos: '', imagenUrl: './imagenes/2G24i.jpg',  diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
-        { ref: '2G40',   marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 4000,  potenciaMaxima: 4400,  motor: '', voltaje: '110V/220V', autonomiaTexto: '4 h', horas: 4, tanque: '', ruido: '', peso: '', rpmTiempos: '', imagenUrl: './imagenes/2G40.jpg',   diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
-        { ref: '2G45ia', marca: 'Elite', tipoTexto: 'Inverter',     inversor: true,  combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 4300,  potenciaMaxima: 4500,  motor: '', voltaje: '110V/220V', autonomiaTexto: '4 h', horas: 4, tanque: '', ruido: '', peso: '', rpmTiempos: '', imagenUrl: './imagenes/2G45ia.jpg', diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
-        { ref: 'ED6512', marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'diesel',   combustibleTexto: 'Diésel',   potencia: 6000,  potenciaMaxima: 6500,  motor: '', voltaje: '110V/220V', autonomiaTexto: '4 h', horas: 4, tanque: '', ruido: '', peso: '', rpmTiempos: '', imagenUrl: './imagenes/ED6512.jpg', diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
-        { ref: '2G65',   marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 6500,  potenciaMaxima: 7000,  motor: '', voltaje: '110V/220V', autonomiaTexto: '4 h', horas: 4, tanque: '', ruido: '', peso: '', rpmTiempos: '', imagenUrl: './imagenes/2G65.jpg',   diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
-        { ref: '2G70i',  marca: 'Elite', tipoTexto: 'Inverter',     inversor: true,  combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 6600,  potenciaMaxima: 7000,  motor: '', voltaje: '110V/220V', autonomiaTexto: '4 h', horas: 4, tanque: '', ruido: '', peso: '', rpmTiempos: '', imagenUrl: './imagenes/2G70i.jpg',  diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
-        { ref: '2G80',   marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 8000,  potenciaMaxima: 8500,  motor: '', voltaje: '110V/220V', autonomiaTexto: '5 h', horas: 5, tanque: '', ruido: '', peso: '', rpmTiempos: '', imagenUrl: './imagenes/2G80.jpg',   diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
-        { ref: '2G100',  marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 9000,  potenciaMaxima: 10000, motor: '', voltaje: '110V/220V', autonomiaTexto: '5 h', horas: 5, tanque: '', ruido: '', peso: '', rpmTiempos: '', imagenUrl: './imagenes/2G100.jpg',  diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
-        { ref: '2G120',  marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 11000, potenciaMaxima: 12000, motor: '', voltaje: '110V/220V', autonomiaTexto: '5 h', horas: 5, tanque: '', ruido: '', peso: '', rpmTiempos: '', imagenUrl: './imagenes/2G120.jpg',  diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] }
+        { ref: '2G10i',   marca: 'Elite', tipoTexto: 'Inversor',     inversor: true,  combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 800,   potenciaMaxima: 800,   motor: '1.22 HP / 400 CC*', voltaje: '120V - 60 Hz',     autonomiaTexto: '4.1 hrs',    horas: 4.1, tanque: '2.1 Lts',  ruido: '58 dB', peso: '9 Kg',    rpmTiempos: '5.500 / 4T', imagenUrl: './imagenes/2G10i.jpg',   diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
+        { ref: '2G950',   marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 900,   potenciaMaxima: 900,   motor: '2.0 HP / 65 CC',    voltaje: '120V - 60Hz',      autonomiaTexto: '5 hrs',      horas: 5,   tanque: '4.2 Lts',  ruido: '65 dB', peso: '20 Kg',   rpmTiempos: '3.600 / 2T', imagenUrl: './imagenes/2G950.jpg',   diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
+        { ref: '2G13',    marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 1300,  potenciaMaxima: 1300,  motor: '2.7 HP / 90 CC',    voltaje: '120V - 60Hz',      autonomiaTexto: '5 hrs',      horas: 5,   tanque: '6.0 Lts',  ruido: '68 dB', peso: '28 Kg',   rpmTiempos: '3.600 / 4T', imagenUrl: './imagenes/2G13.jpg',    diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
+        { ref: '2G15i',   marca: 'Elite', tipoTexto: 'Inversor',     inversor: true,  combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 1500,  potenciaMaxima: 1500,  motor: '2.0 HP / 60 CC',    voltaje: '120V - 60Hz',      autonomiaTexto: '3 hrs',      horas: 3,   tanque: '2.5 Lts',  ruido: '59 dB', peso: '9 Kg',    rpmTiempos: '4.800 / 4T', imagenUrl: './imagenes/2G15i.jpg',   diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
+        { ref: '2G24i',   marca: 'Elite', tipoTexto: 'Inversor',     inversor: true,  combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 2200,  potenciaMaxima: 2200,  motor: '3.5 HP / 79.8 CC',  voltaje: '120V - 60Hz',      autonomiaTexto: '5 hrs',      horas: 5,   tanque: '4.2 Lts',  ruido: '59 dB', peso: '20 Kg',   rpmTiempos: '5.500 / 4T', imagenUrl: './imagenes/2G24i.jpg',   diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
+        { ref: '2G25',    marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 2500,  potenciaMaxima: 2500,  motor: '7 HP / 163 CC',     voltaje: '120V - 60Hz',      autonomiaTexto: '8 - 10 hrs', horas: 8,   tanque: '15.0 Lts', ruido: '68 dB', peso: '42 Kg',   rpmTiempos: '3.600 / 4T', imagenUrl: './imagenes/2G25.jpg',    diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
+        { ref: '2G40',    marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 3600,  potenciaMaxima: 4000,  motor: '7.5 HP / 223 CC',   voltaje: '120V/240V - 60Hz', autonomiaTexto: '8 - 10 hrs', horas: 8,   tanque: '15.0 Lts', ruido: '70 dB', peso: '53 Kg',   rpmTiempos: '3.600 / 4T', imagenUrl: './imagenes/2G40.jpg',    diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
+        { ref: '2G45IA',  marca: 'Elite', tipoTexto: 'Inversor',     inversor: true,  combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 4500,  potenciaMaxima: 4500,  motor: '7.5 HP / 223 CC',   voltaje: '120V - DC 12V',    autonomiaTexto: '12 hrs',     horas: 12,  tanque: '15.0 Lts', ruido: '64 dB', peso: '30 Kg',   rpmTiempos: '3.600 / 4T', imagenUrl: './imagenes/2G45IA.jpg',  diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
+        { ref: 'ED6512',  marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'diesel',   combustibleTexto: 'Diesel',   potencia: 5500,  potenciaMaxima: 6000,  motor: '10 HP / 420 CC',    voltaje: '120V/240V - 60Hz', autonomiaTexto: '7 - 8 hrs',  horas: 7,   tanque: '16 Lts',   ruido: '78 dB', peso: '90 Kg',   rpmTiempos: '3.600 / 4T', imagenUrl: './imagenes/ED6512.jpg',  diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
+        { ref: '2G65',    marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 5900,  potenciaMaxima: 6500,  motor: '13 HP / 389 CC',    voltaje: '120V/240V - 60Hz', autonomiaTexto: '7 - 8 hrs',  horas: 7,   tanque: '25.0 Lts', ruido: '72 dB', peso: '81 Kg',   rpmTiempos: '3.600 / 4T', imagenUrl: './imagenes/2G65.jpg',    diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
+        { ref: '2G70i',   marca: 'Elite', tipoTexto: 'Inversor',     inversor: true,  combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 6600,  potenciaMaxima: 6600,  motor: '10 HP / 322 CC',    voltaje: '120V/240V - 60Hz', autonomiaTexto: '7 - 8 hrs',  horas: 7,   tanque: '13.5 Lts', ruido: '64 dB', peso: '56.5 Kg', rpmTiempos: '3.600 / 4T', imagenUrl: './imagenes/2G70i.jpg',   diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
+        { ref: '2G80',    marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 7500,  potenciaMaxima: 8000,  motor: '16 HP / 439 CC',    voltaje: '120V/220V - 60Hz', autonomiaTexto: '7 - 8 hrs',  horas: 7,   tanque: '25 Lts',   ruido: '78 dB', peso: '87 Kg',   rpmTiempos: '3.600 / 4T', imagenUrl: './imagenes/2G80.jpg',    diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
+        { ref: 'ED90A',   marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'diesel',   combustibleTexto: 'Diesel',   potencia: 8000,  potenciaMaxima: 8000,  motor: '13 HP / 498 CC',    voltaje: '110V/220V - 60Hz', autonomiaTexto: '7 - 8 hrs',  horas: 7,   tanque: '16 Lts',   ruido: '78 dB', peso: '113 Kg',  rpmTiempos: '3.600 / 4T', imagenUrl: './imagenes/ED90A.jpg',   diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
+        { ref: '2G100',   marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 8500,  potenciaMaxima: 9000,  motor: '16 HP / 459 CC',    voltaje: '120V/240V - 60Hz', autonomiaTexto: '7 - 8 hrs',  horas: 7,   tanque: '25 Lts',   ruido: '78 dB', peso: '98 Kg',   rpmTiempos: '3.600 / 4T', imagenUrl: './imagenes/2G100.jpg',   diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] },
+        { ref: '2G120',   marca: 'Elite', tipoTexto: 'Convencional', inversor: false, combustible: 'gasolina', combustibleTexto: 'Gasolina', potencia: 10000, potenciaMaxima: 11000, motor: '17.0 HP / 550 CC',  voltaje: '120V/220V - 60Hz', autonomiaTexto: '7 - 8 hrs',  horas: 7,   tanque: '25 Lts',   ruido: '78 dB', peso: '105 Kg',  rpmTiempos: '3.600 / 4T', imagenUrl: './imagenes/2G120.jpg',   diametrosElectrodo: [], conexiones: [], soldadoresFurius: [], soldadoresElite: [], soldadoresSweiss: [], soldadores: [], soldadoresKeys: [] }
     ];
 
+    // Pérdida aproximada de potencia por altitud (~1% cada 100 msnm)
     const ciudades = {
+        // Colombia
         bogota: 26, medellin: 15, cali: 10, bucaramanga: 10,
         pereira: 14, barranquilla: 0, valledupar: 2,
-        neiva: 4, ibague: 13, manizales: 22
+        neiva: 4, ibague: 13, manizales: 22,
+        // Costa Rica
+        sanjose_cr: 12,
+        // Ecuador
+        quito: 29, guayaquil: 0,
+        // El Salvador
+        sansalvador: 7,
+        // Guatemala
+        villanueva: 13,
+        // Honduras
+        sanpedrosula: 1,
+        // México
+        cdmx: 22, tijuana: 0, elpaso: 11,
+        // Nicaragua
+        managua: 1,
+        // Panamá
+        sanmiguelito: 0,
+        // Puerto Rico
+        sanjuan_pr: 0,
+        // República Dominicana
+        santodomingo: 0
     };
 
+    // Alturas oficiales sobre el nivel del mar (msnm)
     const alturasMsnm = {
+        // Colombia
         bogota: 2640, medellin: 1495, cali: 1018, bucaramanga: 959,
         pereira: 1411, barranquilla: 18, valledupar: 169,
-        neiva: 442, ibague: 1285, manizales: 2150
+        neiva: 442, ibague: 1285, manizales: 2150,
+        // Costa Rica
+        sanjose_cr: 1172,
+        // Ecuador
+        quito: 2850, guayaquil: 4,
+        // El Salvador
+        sansalvador: 658,
+        // Guatemala
+        villanueva: 1330,
+        // Honduras
+        sanpedrosula: 83,
+        // México
+        cdmx: 2240, tijuana: 20, elpaso: 1140,
+        // Nicaragua
+        managua: 83,
+        // Panamá
+        sanmiguelito: 35,
+        // Puerto Rico
+        sanjuan_pr: 3,
+        // República Dominicana
+        santodomingo: 14
     };
 
     // Estado general
-    let modoActual = 'manual'; // 'manual' | 'herramientas' | 'catalogo'
-
-    // Estado catálogo de soldadores
+    let modoActual = 'manual';
     let soldadoresCatalogo = [];
     let soldadoresSeleccionados = [];
     let filtroMarcaActual = 'TODAS';
     let textoBusquedaSoldador = '';
 
-    // Estado catálogo de herramientas alámbricas (PDF)
     let herramientasAlambricas = [];
     let herramientasAlambricasSel = [];
     let textoBusquedaHerramienta = '';
@@ -922,51 +1106,53 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ==================================================================
        REFERENCIAS A ELEMENTOS DEL DOM
        ================================================================== */
-    const potenciaInput     = document.getElementById('potencia');
-    const ciudadSelect      = document.getElementById('ciudad');
-    const divOtraAltura     = document.getElementById('divOtraAltura');
-    const alturaManualInput = document.getElementById('alturaManual');
-    const alturaValor       = document.getElementById('alturaValor');
-    const horasSelect       = document.getElementById('horas');
-    const camposExtraConfig = document.querySelectorAll('.campo-extra-config');
+    const potenciaInput              = document.getElementById('potencia');
+    const ciudadSelect               = document.getElementById('ciudad');
+    const divOtraAltura              = document.getElementById('divOtraAltura');
+    const alturaManualInput          = document.getElementById('alturaManual');
+    const alturaValor                = document.getElementById('alturaValor');
+    const horasSelect                = document.getElementById('horas');
+    const camposExtraConfig          = document.querySelectorAll('.campo-extra-config');
+    const chkArranqueEscalonado      = document.getElementById('chkArranqueEscalonado');
 
-    const calcularBtn        = document.getElementById('calcular');
-    const resultadoDiv       = document.getElementById('resultado');
-    const analisisContainer  = document.getElementById('analisis-container');
-    const recomendacionFinal = document.getElementById('recomendacion-final');
+    const calcularBtn                = document.getElementById('calcular');
+    const resultadoDiv               = document.getElementById('resultado');
+    const analisisContainer          = document.getElementById('analisis-container');
+    const recomendacionFinal         = document.getElementById('recomendacion-final');
 
-    // DOM Soldadores
-    const catalogoGrid      = document.getElementById('catalogoGrid');
-    const tablaConjuntaBody = document.getElementById('tablaConjuntaBody');
-    const tablaVacia        = document.getElementById('tablaVacia');
-    const avisoCatalogo     = document.getElementById('avisoCatalogo');
-    const buscarSoldador    = document.getElementById('buscarSoldador');
+    const catalogoGrid               = document.getElementById('catalogoGrid');
+    const tablaConjuntaBody          = document.getElementById('tablaConjuntaBody');
+    const tablaVacia                 = document.getElementById('tablaVacia');
+    const avisoCatalogo              = document.getElementById('avisoCatalogo');
+    const buscarSoldador             = document.getElementById('buscarSoldador');
 
-    // DOM Herramientas alámbricas (PDF)
-    const herramientasGrid          = document.getElementById('herramientasGrid');
-    const tablaHerramientasBody     = document.getElementById('tablaHerramientasBody');
-    const tablaHerramientasVacia    = document.getElementById('tablaHerramientasVacia');
-    const totalHerramientasW        = document.getElementById('totalHerramientasW');
-    const avisoHerramientasPdf      = document.getElementById('avisoHerramientasPdf');
-    const buscarHerramientaAlambrica= document.getElementById('buscarHerramientaAlambrica');
-    const inputPdfHerramientas      = document.getElementById('inputPdfHerramientas');
+    const herramientasGrid           = document.getElementById('herramientasGrid');
+    const tablaHerramientasBody      = document.getElementById('tablaHerramientasBody');
+    const tablaHerramientasVacia     = document.getElementById('tablaHerramientasVacia');
+    const totalHerramientasW         = document.getElementById('totalHerramientasW');
+    const avisoHerramientasPdf       = document.getElementById('avisoHerramientasPdf');
+    const buscarHerramientaAlambrica = document.getElementById('buscarHerramientaAlambrica');
+    const inputPdfHerramientas       = document.getElementById('inputPdfHerramientas');
 
-    const stepperCount = document.getElementById('stepperCount');
-    const stepperFill  = document.getElementById('stepperFill');
+    const stepperCount               = document.getElementById('stepperCount');
+    const stepperFill                = document.getElementById('stepperFill');
 
-    const sumPotencia          = document.getElementById('sumPotencia');
-    const sumFactor            = document.getElementById('sumFactor');
-    const sumPerdida           = document.getElementById('sumPerdida');
-    const sumEnergia           = document.getElementById('sumEnergia');
-    const summaryModoPotencia  = document.getElementById('summaryModoPotencia');
-    const summaryModoSoldador  = document.getElementById('summaryModoSoldador');
-    const sumSoldadoresCount   = document.getElementById('sumSoldadoresCount');
-    const sumGensFuncionales   = document.getElementById('sumGensFuncionales');
+    const sumPotencia                = document.getElementById('sumPotencia');
+    const sumDemandaArranque         = document.getElementById('sumDemandaArranque');
+    const sumPerdida                 = document.getElementById('sumPerdida');
+    const sumEnergia                 = document.getElementById('sumEnergia');
+    const summaryModoPotencia        = document.getElementById('summaryModoPotencia');
+    const summaryModoSoldador        = document.getElementById('summaryModoSoldador');
+    const sumSoldadoresCount         = document.getElementById('sumSoldadoresCount');
+    const sumGensFuncionales         = document.getElementById('sumGensFuncionales');
+
+    const syncDot                    = document.getElementById('syncDot');
+    const syncTexto                  = document.getElementById('syncTexto');
 
     const formatW = (n) => Math.round(n || 0).toLocaleString('es-CO') + ' W';
 
     /* ==================================================================
-       UTILIDADES DE PARSEO Y NORMALIZACIÓN
+       UTILIDADES DE PARSEO, VALIDACIÓN Y NORMALIZACIÓN
        ================================================================== */
     function norm(txt) {
         return String(txt || '')
@@ -976,7 +1162,37 @@ document.addEventListener('DOMContentLoaded', () => {
             .trim();
     }
 
+    function esDatoFaltante(valor) {
+        if (valor === undefined || valor === null) return true;
+        const limpio = String(valor).trim();
+        if (!limpio) return true;
+        if (/^[-–—]+$/.test(limpio)) return true;
+        const n = norm(limpio);
+        return n === 'n/a' || n === 'na' || n === 'sin dato' || n === 'no especificada' || n === 'null' || n === 'undefined';
+    }
+
+    function renderCampoExcel(valor, sufijo = '') {
+        if (esDatoFaltante(valor)) {
+            return `<span class="dato-faltante">${MSG_DATO_FALTANTE}</span>`;
+        }
+        return `${String(valor).trim()}${sufijo}`;
+    }
+
+    function renderWattsExcel(valorNum) {
+        if (typeof valorNum !== 'number' || isNaN(valorNum) || valorNum <= 0) {
+            return `<span class="dato-faltante">${MSG_DATO_FALTANTE}</span>`;
+        }
+        return `${valorNum.toLocaleString('es-CO')} W`;
+    }
+
+    function esMotosoldadorRef(ref, tipoTexto = '') {
+        const r = String(ref || '').trim().toUpperCase();
+        const t = norm(tipoTexto);
+        return r.startsWith('MSG') || t.includes('motosoldador') || t.includes('moto soldador');
+    }
+
     function extraerWatts(valor) {
+        if (esDatoFaltante(valor)) return 0;
         const txt = norm(valor).replace(/,/g, '.');
         if (!txt.includes('kw') && !txt.includes('kva') && /^\d{1,3}(\.\d{3})+$/.test(txt.replace(/[^0-9.]/g, ''))) {
             return parseInt(txt.replace(/[^0-9]/g, ''), 10) || 0;
@@ -991,17 +1207,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function extraerHoras(valor) {
+        if (esDatoFaltante(valor)) return NaN;
         const txt = norm(valor).replace(',', '.');
         const match = txt.match(/(\d+(?:\.\d+)?)/);
         return match ? parseFloat(match[1]) : NaN;
     }
 
     function parsearListaReferencias(celda) {
-        const invalidos = new Set(['', 'n/a', 'na', 'no aplica', 'ninguno', 'ninguna', '-', '--', '0']);
+        if (esDatoFaltante(celda)) return [];
+        const invalidos = new Set(['', 'n/a', 'na', 'no aplica', 'ninguno', 'ninguna', '-', '--', '—', '0']);
         return String(celda || '')
             .split(/[\n,;|•]+/)
             .map(s => s.trim())
-            .filter(s => !invalidos.has(norm(s)));
+            .filter(s => !invalidos.has(norm(s)) && !/^[-–—]+$/.test(s));
     }
 
     function parseCSV(text) {
@@ -1042,71 +1260,153 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==================================================================
-       EXTRACCIÓN DE HERRAMIENTAS ALÁMBRICAS DESDE PDF (GITHUB REPO)
-       Filtra únicamente herramienta alámbrica y extrae Referencia + Watts (W)
+       EXTRACCIÓN DESDE PDF (PÁG. 44–46 COMPRESORES HP->W Y PÁG. 66–85 ALÁMBRICAS)
        ================================================================== */
-    function extraerHerramientasAlambricasDeTexto(textoCompleto) {
-        const lineas = textoCompleto
-            .split(/\r?\n/)
-            .map(l => l.replace(/\s+/g, ' ').trim())
-            .filter(Boolean);
+    function parsearHP(texto) {
+        // 1. Fracción mixta: ej. "1 1/2 HP"
+        const mMixta = texto.match(/\b(\d+)\s+(\d+)\s*\/\s*(\d+)\s*HP\b/i);
+        if (mMixta) {
+            const entero = parseFloat(mMixta[1]);
+            const num = parseFloat(mMixta[2]);
+            const den = parseFloat(mMixta[3]);
+            if (den > 0) return entero + (num / den);
+        }
+        // 2. Fracción simple: ej. "1/2 HP", "3/4 HP"
+        const mFrac = texto.match(/\b(\d+)\s*\/\s*(\d+)\s*HP\b/i);
+        if (mFrac) {
+            const num = parseFloat(mFrac[1]);
+            const den = parseFloat(mFrac[2]);
+            if (den > 0) return num / den;
+        }
+        // 3. Decimal o entero: ej. "2 HP", "2.5 HP", "2,5HP"
+        const mDec = texto.match(/\b(\d+(?:[.,]\d+)?)\s*HP\b/i);
+        if (mDec) {
+            return parseFloat(mDec[1].replace(',', '.'));
+        }
+        return 0;
+    }
 
-        const mapa = {};
-        const esInalambrica = (t) => /(inalambric|bateria|litio|li-ion|ion-litio|12v|14\.4v|18v|20v|36v|40v|cargador|cordless)/i.test(norm(t));
+    function extraerEquiposDeColumna(textoColumna, mapa, categoriaPagina) {
+        const chunkNormGlobal = norm(textoColumna);
 
-        const tiposHerramienta = [
-            'pulidora', 'esmeril', 'taladro', 'rotomartillo', 'demoledor',
-            'sierra circular', 'sierra caladora', 'caladora', 'sierra sable',
-            'tronzadora', 'ingletadora', 'lijadora', 'cepillo', 'ruteadora',
-            'fresadora', 'soplador', 'hidrolavadora', 'pistola de calor',
-            'mezclador', 'cizalla', 'mototool', 'rectificadora', 'atornillador'
-        ];
-
-        for (let i = 0; i < lineas.length; i++) {
-            const bloque = [lineas[i - 1] || '', lineas[i], lineas[i + 1] || '', lineas[i + 2] || ''].join(' ');
-
-            // Ignorar herramientas inalámbricas / a batería
-            if (esInalambrica(lineas[i]) || esInalambrica(bloque)) continue;
-
-            // Buscar potencia en W (ej: 750 W, 1.200 W, 2200W) — evitando Wh
-            const matchWatts = lineas[i].match(/\b(\d{1,2}(?:[.,]\d{3})|\d{3,4})\s*(?:w|watts|vatios)\b(?!h)/i);
-            if (!matchWatts) continue;
-
-            const rawW = matchWatts[1].replace(/\./g, '').replace(',', '');
-            const watts = parseInt(rawW, 10);
-            if (isNaN(watts) || watts < 100 || watts > 15000) continue;
-
-            // Buscar código de referencia alfanumérico (ej: AG900, ED13, CS185, EAG950, RH26K, etc.)
-            const matchRef = bloque.match(/\b([A-Z]{1,5}[-/]?\d{2,5}[A-Z0-9-]{0,5})\b/g);
-            if (!matchRef) continue;
-
-            // Filtrar códigos que no sean unidades eléctricas (110V, 220V, 60HZ, etc.)
-            const refValida = matchRef.find(code => {
-                const c = code.toUpperCase();
-                return !/^(110V|120V|220V|240V|50HZ|60HZ|RPM|MM|CM|KG|HP|CC|IP\d+)$/.test(c) &&
-                       !/^\d+W$/.test(c);
-            });
-
-            if (!refValida) continue;
-
-            const bloqueNorm = norm(bloque);
-            const tipoEncontrado = tiposHerramienta.find(t => bloqueNorm.includes(t));
-            const nombreLimpio = tipoEncontrado
-                ? `${tipoEncontrado.charAt(0).toUpperCase() + tipoEncontrado.slice(1)} alámbrica ${refValida}`
-                : `Herramienta alámbrica ${refValida}`;
-
-            const key = refValida.toUpperCase();
-            if (!mapa[key]) {
-                mapa[key] = {
-                    id: `HERR_${key}`,
-                    ref: key,
-                    nombre: nombreLimpio,
-                    watts: watts
-                };
-            }
+        // Ignorar generadores, motosoldadores, herramientas inalámbricas y automatismos
+        if (/(generador inversor|generador a gasolina|generador a disel|generador a diesel|motosoldador|linea inalambric|linea automatismos|puerta corrediza|puerta abatibles|cortinas enrollables|talanqueras)/i.test(chunkNormGlobal)) {
+            return;
         }
 
-        return Object.values(mapa);
+        const bloques = textoColumna.split(/Modelo:\s*/i);
+        for (let b = 1; b < bloques.length; b++) {
+            const seg = bloques[b].trim();
+            const mRef = seg.match(/^([A-Z0-9-]{3,14})\b/i);
+            if (!mRef) continue;
+
+            const ref = mRef[1].toUpperCase();
+            // Evitar referencias de generadores, motosoldadores o accesorios sin motor
+            if (/^(2G|ED|MSG|BV|ST16|BN50|CINPU)/i.test(ref)) continue;
+
+            const cuerpo = seg.slice(mRef[0].length, 340);
+            const cuerpoNorm = norm(cuerpo);
+
+            // Descartar equipos inalámbricos o a gasolina
+            if (/(inalambric|bateria|litio|li-ion|cordless|gasolina|diesel|disel)/i.test(cuerpoNorm)) continue;
+
+            if (categoriaPagina === 'compresores') {
+                // Páginas 44–46: Compresores con potencia en HP -> convertir a Vatios (1 HP = 746 W)
+                const hp = parsearHP(cuerpo);
+                let watts = 0;
+                if (hp > 0) {
+                    watts = Math.round(hp * 746);
+                } else {
+                    const mWattsComp = cuerpo.match(/POTENCIA\s*(?:M[AÁ]X\.?)?\s*(\d{1,2}(?:[.,]\d{3})|\d{3,4})\s*W\b/i)
+                                    || cuerpo.match(/\b(\d{1,2}(?:[.,]\d{3})|\d{3,4})\s*W\b(?!h)/i);
+                    if (mWattsComp) {
+                        watts = parseInt(mWattsComp[1].replace(/\./g, '').replace(',', ''), 10);
+                    }
+                }
+
+                if (isNaN(watts) || watts < 100 || watts > 25000) continue;
+
+                let nombreCrudo = cuerpo.split(/POTENCIA|MOTOR|PRESI[OÓ]N|CAPACIDAD/i)[0]
+                    .replace(/\b(ELITE|FURIUS|SWEISS|Keep Working|4)\b/gi, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+                if (nombreCrudo.length < 3 || nombreCrudo.length > 55) {
+                    nombreCrudo = 'Compresor de aire';
+                }
+
+                if (!mapa[ref]) {
+                    mapa[ref] = {
+                        id: `HERR_${ref}`,
+                        ref,
+                        nombre: `${nombreCrudo} (${ref})`,
+                        watts,
+                        hp: hp > 0 ? hp : null,
+                        tipoEquipo: 'COMPRESOR'
+                    };
+                }
+            } else {
+                // Páginas 66–85: Herramientas alámbricas en Watts
+                if (/(psi|neumatic)/i.test(cuerpoNorm)) continue;
+
+                const mWatts = cuerpo.match(/POTENCIA\s*(?:M[AÁ]X\.?)?\s*(\d{1,2}(?:[.,]\d{3})|\d{3,4})\s*W\b/i)
+                            || cuerpo.match(/\b(\d{1,2}(?:[.,]\d{3})|\d{3,4})\s*W\b(?!h)/i);
+                if (!mWatts) continue;
+
+                const watts = parseInt(mWatts[1].replace(/\./g, '').replace(',', ''), 10);
+                if (isNaN(watts) || watts < 100 || watts > 15000) continue;
+
+                let nombreCrudo = cuerpo.split(/POTENCIA/i)[0]
+                    .replace(/\b(ELITE|FURIUS|SWEISS|Keep Working|4)\b/gi, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+                if (nombreCrudo.length < 3 || nombreCrudo.length > 55) {
+                    nombreCrudo = 'Herramienta eléctrica';
+                }
+
+                if (!mapa[ref]) {
+                    mapa[ref] = {
+                        id: `HERR_${ref}`,
+                        ref,
+                        nombre: `${nombreCrudo} (${ref})`,
+                        watts,
+                        hp: null,
+                        tipoEquipo: 'ALÁMBRICA'
+                    };
+                }
+            }
+        }
+    }
+
+    async function procesarPaginaPdf(pdf, pageNum, mapa, categoriaPagina) {
+        if (pageNum < 1 || pageNum > pdf.numPages) return;
+        const page = await pdf.getPage(pageNum);
+        const viewport = page.getViewport({ scale: 1 });
+        const mitadX = viewport.width * 0.48;
+        const content = await page.getTextContent();
+
+        const itemsIzq = [];
+        const itemsDer = [];
+
+        content.items.forEach(item => {
+            const str = String(item.str || '').trim();
+            if (!str) return;
+            const x = item.transform[4];
+            const y = item.transform[5];
+            const entry = { str, x, y };
+            if (x < mitadX) itemsIzq.push(entry);
+            else itemsDer.push(entry);
+        });
+
+        const reconstruirTexto = (items) => {
+            items.sort((a, b) => {
+                if (Math.abs(b.y - a.y) > 5) return b.y - a.y;
+                return a.x - b.x;
+            });
+            return items.map(i => i.str).join(' ');
+        };
+
+        extraerEquiposDeColumna(reconstruirTexto(itemsIzq), mapa, categoriaPagina);
+        extraerEquiposDeColumna(reconstruirTexto(itemsDer), mapa, categoriaPagina);
     }
 
     async function procesarBufferPdfHerramientas(arrayBuffer, origenNombre) {
@@ -1115,35 +1415,30 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-        let textoTotal = '';
+        const mapa = {};
 
-        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-            const page = await pdf.getPage(pageNum);
-            const content = await page.getTextContent();
-            // Reconstruir líneas respetando saltos verticales aproximados
-            let lastY = null;
-            let pageLines = [];
-            let currentLine = [];
-
-            content.items.forEach(item => {
-                const y = Math.round(item.transform[5]);
-                if (lastY !== null && Math.abs(y - lastY) > 4) {
-                    pageLines.push(currentLine.join(' '));
-                    currentLine = [];
-                }
-                currentLine.push(item.str);
-                lastY = y;
-            });
-            if (currentLine.length > 0) pageLines.push(currentLine.join(' '));
-            textoTotal += pageLines.join('\n') + '\n';
+        // 1. Páginas 44 a 46: Compresores (potencia en HP -> conversión automática a W)
+        const finCompresores = Math.min(46, pdf.numPages);
+        for (let pageNum = 44; pageNum <= finCompresores; pageNum++) {
+            await procesarPaginaPdf(pdf, pageNum, mapa, 'compresores');
         }
 
-        const extraidas = extraerHerramientasAlambricasDeTexto(textoTotal);
+        // 2. Salto de páginas 47–65 (herramientas inalámbricas excluidas)
+        // 3. Páginas 66 a 85: Herramientas alámbricas (potencia en W)
+        const finAlambricas = Math.min(85, pdf.numPages);
+        for (let pageNum = 66; pageNum <= finAlambricas; pageNum++) {
+            await procesarPaginaPdf(pdf, pageNum, mapa, 'alambricas');
+        }
+
+        const extraidas = Object.values(mapa);
+        const numCompresores = extraidas.filter(e => e.tipoEquipo === 'COMPRESOR').length;
+        const numAlambricas  = extraidas.filter(e => e.tipoEquipo === 'ALÁMBRICA').length;
+
         if (extraidas.length > 0) {
             herramientasAlambricas = extraidas;
-            avisoHerramientasPdf.innerHTML = `✅ Catálogo PDF cargado (<strong>${origenNombre}</strong>): <strong>${herramientasAlambricas.length} herramientas alámbricas</strong> detectadas con consumo en W.`;
+            avisoHerramientasPdf.innerHTML = `✅ Catálogo PDF cargado (<strong>${origenNombre}</strong>): <strong>${numCompresores} compresores</strong> (pág. 44–46, HP→W) y <strong>${numAlambricas} herramientas alámbricas</strong> (pág. 66–85, W).`;
         } else {
-            avisoHerramientasPdf.innerHTML = `⚠️ Se leyó el PDF (<strong>${origenNombre}</strong>), pero no se detectaron referencias alámbricas con formato estándar de W. Verifica que el PDF tenga texto seleccionable (no escaneado como imagen).`;
+            avisoHerramientasPdf.innerHTML = `⚠️ Se analizaron las páginas 44–46 y 66–85 de <strong>${origenNombre}</strong>, pero no se detectaron referencias compatibles.`;
         }
         renderHerramientasAlambricas();
     }
@@ -1158,17 +1453,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     await procesarBufferPdfHerramientas(buffer, ruta.replace('./', ''));
                     return;
                 }
-            } catch (e) {
-                // Intentar siguiente ruta
-            }
+            } catch (e) { /* continuar */ }
         }
-        avisoHerramientasPdf.innerHTML = `ℹ️ Esperando el archivo <strong>catalogo-herramientas.pdf</strong> en el repositorio de GitHub (o puedes cargarlo manualmente con el botón <strong>"📄 Cargar PDF catálogo"</strong>).`;
+        avisoHerramientasPdf.innerHTML = `ℹ️ Esperando <strong>catalogo-herramientas.pdf</strong> en el repositorio (o cárgalo manualmente con <strong>"📄 Cargar PDF catálogo"</strong>).`;
     }
 
     inputPdfHerramientas.addEventListener('change', async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        avisoHerramientasPdf.innerHTML = `⏳ Analizando <strong>${file.name}</strong>...`;
+        avisoHerramientasPdf.innerHTML = `⏳ Analizando páginas 44–46 y 66–85 de <strong>${file.name}</strong>...`;
         const buffer = await file.arrayBuffer();
         await procesarBufferPdfHerramientas(buffer, file.name);
     });
@@ -1183,7 +1476,7 @@ document.addEventListener('DOMContentLoaded', () => {
         for (let r = 0; r < rows.length; r++) {
             const row = rows[r];
             const colA = String(row[0] || '').trim();
-            if (!colA) continue;
+            if (esDatoFaltante(colA)) continue;
 
             const colANorm = norm(colA);
             const colDNorm = norm(row[3] || '');
@@ -1192,6 +1485,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const colB = String(row[1] || '').trim();
+            // Ignorar completamente cualquier motosoldador
+            if (esMotosoldadorRef(colA, colB)) {
+                continue;
+            }
+
             const colC = String(row[2] || '').trim();
             const colD = String(row[3] || '').trim();
             const colE = String(row[4] || '').trim();
@@ -1205,15 +1503,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const techNorm = norm(colB);
             const inversor = techNorm.includes('invert') || techNorm.includes('invers');
-            const tipoTexto = colB || (inversor ? 'Inverter' : 'Convencional');
+            const tipoTexto = esDatoFaltante(colB) ? '' : colB;
 
             const combNorm = norm(colC);
-            const combustible = combNorm.includes('diesel') ? 'diesel' : 'gasolina';
-            const combustibleTexto = colC || (combustible === 'diesel' ? 'Diésel' : 'Gasolina');
+            const combustible = combNorm.includes('diesel') || combNorm.includes('disel') ? 'diesel' : (esDatoFaltante(colC) ? '' : 'gasolina');
+            const combustibleTexto = esDatoFaltante(colC) ? '' : colC;
 
+            // Potencia nominal (únicamente colD; potencia máxima colE NO se usa en ningún cálculo)
             const potNom = extraerWatts(colD);
             const potMax = extraerWatts(colE);
+
             const horasNum = extraerHoras(colH);
+            const tieneAutonomia = !isNaN(horasNum) && horasNum > 0;
 
             lista.push({
                 ref: colA,
@@ -1222,16 +1523,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 inversor,
                 combustible,
                 combustibleTexto,
-                potencia: potNom || potMax,
-                potenciaMaxima: potMax || potNom,
-                motor: colF,
-                voltaje: colG,
-                autonomiaTexto: colH || (!isNaN(horasNum) ? `${horasNum} h` : '4 h'),
-                horas: !isNaN(horasNum) && horasNum > 0 ? horasNum : 4,
-                tanque: colI,
-                ruido: colJ,
-                peso: colK,
-                rpmTiempos: colL,
+                potencia: potNom > 0 ? potNom : null,
+                potenciaMaxima: potMax > 0 ? potMax : null,
+                motor: esDatoFaltante(colF) ? '' : colF,
+                voltaje: esDatoFaltante(colG) ? '' : colG,
+                autonomiaTexto: esDatoFaltante(colH) ? '' : colH,
+                horas: tieneAutonomia ? horasNum : null,
+                tanque: esDatoFaltante(colI) ? '' : colI,
+                ruido: esDatoFaltante(colJ) ? '' : colJ,
+                peso: esDatoFaltante(colK) ? '' : colK,
+                rpmTiempos: esDatoFaltante(colL) ? '' : colL,
                 imagenUrl: `./imagenes/${colA}.jpg`,
                 diametrosElectrodo: [],
                 conexiones: [],
@@ -1254,27 +1555,59 @@ document.addEventListener('DOMContentLoaded', () => {
             return { porGenerador, catalogoSoldadores: [] };
         }
 
+        let genActual = '';
+        let electrodoActual = '';
+        let conexionActual = '';
+
         for (let r = 0; r < rows.length; r++) {
             const row = rows[r];
             const colA = String(row[0] || '').trim();
-            if (!colA) continue;
+            const colB = String(row[1] || '').trim();
+            const colC = String(row[2] || '').trim();
+            const colD = String(row[3] || '').trim();
+            const colE = String(row[4] || '').trim();
+            const colF = String(row[5] || '').trim();
 
             const colANorm = norm(colA);
-            const colDNorm = norm(row[3] || '');
+            const colDNorm = norm(colD);
+
+            // Saltar encabezados
             if (colANorm.includes('referencia') || colANorm === 'generador' || colDNorm.includes('furius')) {
                 continue;
             }
 
-            const keyGen    = colA.toUpperCase();
-            const electrodo = String(row[1] || '').trim();
-            const conexion  = String(row[2] || '').trim();
-            const furius    = parsearListaReferencias(row[3]);
-            const elite     = parsearListaReferencias(row[4]);
-            const sweiss    = parsearListaReferencias(row[5]);
+            // Fila completamente vacía = separador entre bloques
+            if (!colA && !colB && !colC && !colD && !colE && !colF) {
+                genActual = '';
+                electrodoActual = '';
+                conexionActual = '';
+                continue;
+            }
+
+            if (colA && !/^[-–—]+$/.test(colA)) {
+                genActual = colA;
+                electrodoActual = esDatoFaltante(colB) ? '' : colB;
+                conexionActual = esDatoFaltante(colC) ? '' : colC;
+            } else {
+                if (!esDatoFaltante(colB)) electrodoActual = colB;
+                if (!esDatoFaltante(colC)) conexionActual = colC;
+            }
+
+            if (!genActual) continue;
+
+            // Ignorar motosoldadores también en la matriz de compatibilidad
+            if (esMotosoldadorRef(genActual)) {
+                continue;
+            }
+
+            const keyGen = genActual.toUpperCase();
+            const furius = parsearListaReferencias(colD);
+            const elite  = parsearListaReferencias(colE);
+            const sweiss = parsearListaReferencias(colF);
 
             if (!porGenerador[keyGen]) {
                 porGenerador[keyGen] = {
-                    ref: colA,
+                    ref: genActual,
                     diametrosElectrodo: [],
                     conexiones: [],
                     soldadoresFurius: [],
@@ -1286,11 +1619,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const genEntry = porGenerador[keyGen];
-            if (electrodo && !genEntry.diametrosElectrodo.includes(electrodo)) {
-                genEntry.diametrosElectrodo.push(electrodo);
+            if (electrodoActual && !genEntry.diametrosElectrodo.includes(electrodoActual)) {
+                genEntry.diametrosElectrodo.push(electrodoActual);
             }
-            if (conexion && !genEntry.conexiones.includes(conexion)) {
-                genEntry.conexiones.push(conexion);
+            if (conexionActual && !genEntry.conexiones.includes(conexionActual)) {
+                genEntry.conexiones.push(conexionActual);
             }
 
             const registrarMarca = (listaRefs, marca, destinoArray) => {
@@ -1311,9 +1644,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         };
                     }
                     const sObj = mapaSoldadores[keySold];
-                    if (!sObj.generadoresCompatibles.includes(colA)) sObj.generadoresCompatibles.push(colA);
-                    if (electrodo && !sObj.electrodos.includes(electrodo)) sObj.electrodos.push(electrodo);
-                    if (conexion && !sObj.conexiones.includes(conexion)) sObj.conexiones.push(conexion);
+                    if (!sObj.generadoresCompatibles.includes(genActual)) sObj.generadoresCompatibles.push(genActual);
+                    if (electrodoActual && !sObj.electrodos.includes(electrodoActual)) sObj.electrodos.push(electrodoActual);
+                    if (conexionActual && !sObj.conexiones.includes(conexionActual)) sObj.conexiones.push(conexionActual);
                 });
             };
 
@@ -1328,6 +1661,41 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
+    function aplicarDatosSincronizados(gensLeidos, datosSoldadores, origenTexto) {
+        const filtradosSinMotosold = (gensLeidos || []).filter(g => !esMotosoldadorRef(g.ref, g.tipoTexto));
+
+        if (filtradosSinMotosold.length > 0) {
+            generadores = filtradosSinMotosold.map(g => {
+                const compat = datosSoldadores.porGenerador[g.ref.toUpperCase()] || {};
+                return {
+                    ...g,
+                    diametrosElectrodo: compat.diametrosElectrodo || [],
+                    conexiones: compat.conexiones || [],
+                    soldadoresFurius: compat.soldadoresFurius || [],
+                    soldadoresElite: compat.soldadoresElite || [],
+                    soldadoresSweiss: compat.soldadoresSweiss || [],
+                    soldadores: compat.soldadores || [],
+                    soldadoresKeys: compat.soldadoresKeys || []
+                };
+            });
+        }
+
+        if (datosSoldadores.catalogoSoldadores.length > 0) {
+            soldadoresCatalogo = datosSoldadores.catalogoSoldadores.map(s => ({
+                id: s.id,
+                ref: s.ref,
+                marca: s.marca,
+                nombre: `Soldador ${s.marca} ${s.ref}`,
+                electrodos: s.electrodos.join(' / '),
+                conexiones: s.conexiones.join(' / '),
+                generadoresCompatibles: s.generadoresCompatibles.filter(gRef => !esMotosoldadorRef(gRef))
+            }));
+
+            avisoCatalogo.innerHTML = `✅ Base sincronizada (${origenTexto}): <strong>${generadores.length} generadores</strong> y <strong>${soldadoresCatalogo.length} referencias de soldadores</strong> (FURIUS, ELITE y SWEISS).`;
+            renderCatalogo();
+        }
+    }
+
     async function cargarDatosDesdeGoogleSheets() {
         try {
             const [res1, res2] = await Promise.all([
@@ -1336,7 +1704,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ]);
 
             if (!res1.ok || !res2.ok) {
-                throw new Error('Verifica que ambos Google Sheets estén compartidos como "Cualquier persona con el enlace: Lector".');
+                throw new Error('Permisos de lectura pública no disponibles.');
             }
 
             const [csv1, csv2] = await Promise.all([res1.text(), res2.text()]);
@@ -1353,41 +1721,33 @@ document.addEventListener('DOMContentLoaded', () => {
             const gensLeidos      = procesarGeneradores(rowsGen);
             const datosSoldadores = procesarSoldadoresCompatibles(rowsSold);
 
-            if (gensLeidos.length > 0) {
-                generadores = gensLeidos.map(g => {
-                    const compat = datosSoldadores.porGenerador[g.ref.toUpperCase()] || {};
-                    return {
-                        ...g,
-                        diametrosElectrodo: compat.diametrosElectrodo || [],
-                        conexiones: compat.conexiones || [],
-                        soldadoresFurius: compat.soldadoresFurius || [],
-                        soldadoresElite: compat.soldadoresElite || [],
-                        soldadoresSweiss: compat.soldadoresSweiss || [],
-                        soldadores: compat.soldadores || [],
-                        soldadoresKeys: compat.soldadoresKeys || []
-                    };
-                });
-            }
+            aplicarDatosSincronizados(gensLeidos, datosSoldadores, 'Google Drive en vivo');
 
-            if (datosSoldadores.catalogoSoldadores.length > 0) {
-                soldadoresCatalogo = datosSoldadores.catalogoSoldadores.map(s => ({
-                    id: s.id,
-                    ref: s.ref,
-                    marca: s.marca,
-                    nombre: `Soldador ${s.marca} ${s.ref}`,
-                    electrodos: s.electrodos.join(' / '),
-                    conexiones: s.conexiones.join(' / '),
-                    generadoresCompatibles: s.generadoresCompatibles
-                }));
+            try {
+                localStorage.setItem('elite_gen_cache_v3', JSON.stringify({ gensLeidos, datosSoldadores }));
+            } catch (e) { /* ignorar si storage está lleno */ }
 
-                avisoCatalogo.innerHTML = `✅ Base sincronizada: <strong>${generadores.length} generadores</strong> y <strong>${soldadoresCatalogo.length} referencias de soldadores</strong> (FURIUS, ELITE y SWEISS).`;
-                renderCatalogo();
-            } else {
-                avisoCatalogo.innerHTML = 'ℹ️ Base de generadores cargada, pero no se encontraron referencias de soldadores en la hoja de compatibilidad.';
-            }
+            syncDot.className = 'sync-dot ok';
+            syncTexto.textContent = `Google Drive conectado: ${generadores.length} generadores y ${soldadoresCatalogo.length} soldadores`;
         } catch (err) {
-            console.error('Error leyendo Google Sheets:', err);
-            avisoCatalogo.innerHTML = '⚠️ No se pudieron leer los enlaces en este momento. Verifica los permisos de lectura pública.';
+            console.warn('No se pudo conectar en vivo a Google Sheets, buscando caché local:', err);
+            let recuperoCache = false;
+            try {
+                const raw = localStorage.getItem('elite_gen_cache_v3');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    aplicarDatosSincronizados(parsed.gensLeidos, parsed.datosSoldadores, 'Caché local');
+                    recuperoCache = true;
+                }
+            } catch (e) { /* ignorar */ }
+
+            syncDot.className = 'sync-dot err';
+            syncTexto.textContent = recuperoCache
+                ? 'Modo sin conexión (usando última copia sincronizada de Drive)'
+                : 'Modo respaldo local activo (verifica acceso público de los Sheets)';
+            if (!recuperoCache) {
+                avisoCatalogo.innerHTML = '⚠️ No se pudieron leer los enlaces de Google Drive. Verifica que estén compartidos como "Cualquier persona con el enlace: Lector".';
+            }
         }
     }
 
@@ -1409,7 +1769,6 @@ document.addEventListener('DOMContentLoaded', () => {
             modoHerramientas.style.display = (modoActual === 'herramientas') ? 'block' : 'none';
             modoCatalogo.style.display     = (modoActual === 'catalogo') ? 'block' : 'none';
 
-            // Mostrar/ocultar los 5 campos adicionales según el punto 3
             const ocultarExtras = (modoActual === 'catalogo');
             camposExtraConfig.forEach(el => {
                 el.style.display = ocultarExtras ? 'none' : 'flex';
@@ -1417,7 +1776,6 @@ document.addEventListener('DOMContentLoaded', () => {
             ciudadSelect.required = !ocultarExtras;
             horasSelect.required  = !ocultarExtras;
 
-            // Alternar resumen lateral
             summaryModoPotencia.style.display = ocultarExtras ? 'none' : 'block';
             summaryModoSoldador.style.display = ocultarExtras ? 'block' : 'none';
 
@@ -1440,12 +1798,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ==================================================================
-       LÓGICA: CATÁLOGO DE HERRAMIENTAS ALÁMBRICAS (PDF)
+       LÓGICA: CATÁLOGO DE HERRAMIENTAS ALÁMBRICAS Y COMPRESORES (PDF)
        ================================================================== */
     buscarHerramientaAlambrica.addEventListener('input', (e) => {
         textoBusquedaHerramienta = norm(e.target.value);
         renderHerramientasAlambricas();
     });
+
+    chkArranqueEscalonado.addEventListener('change', actualizarPanelLateral);
 
     function renderHerramientasAlambricas() {
         herramientasGrid.innerHTML = '';
@@ -1454,20 +1814,23 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!textoBusquedaHerramienta) return true;
             return norm(h.ref).includes(textoBusquedaHerramienta) ||
                    norm(h.nombre).includes(textoBusquedaHerramienta) ||
-                   String(h.watts).includes(textoBusquedaHerramienta);
+                   norm(h.tipoEquipo).includes(textoBusquedaHerramienta) ||
+                   String(h.watts).includes(textoBusquedaHerramienta) ||
+                   (h.hp && String(h.hp).includes(textoBusquedaHerramienta));
         });
 
         filtradas.forEach(h => {
             const sel = herramientasAlambricasSel.find(s => s.id === h.id);
             const badge = sel ? `<span class="badge-cant">${sel.cantidad}</span>` : '';
+            const esCompresor = h.tipoEquipo === 'COMPRESOR';
 
             const card = document.createElement('div');
             card.className = `herramienta-card ${sel ? 'selected-card' : ''}`;
             card.innerHTML = `
                 <div>
                     ${badge}
-                    <div class="icono">🔌</div>
-                    <span class="marca-tag">ALÁMBRICA</span>
+                    <div class="icono">${esCompresor ? '⚙️' : '🔌'}</div>
+                    <span class="marca-tag ${esCompresor ? 'compresor' : ''}">${esCompresor ? 'COMPRESOR (HP→W)' : 'ALÁMBRICA'}</span>
                     <div class="ref-box">
                         <span class="ref-label">Referencia</span>
                         ${h.ref}
@@ -1476,6 +1839,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <div>
                     <div class="w">${h.watts.toLocaleString('es-CO')} W</div>
+                    ${h.hp ? `<span class="hp-sub">${h.hp} HP × 746 W</span>` : ''}
                 </div>
             `;
             card.addEventListener('click', () => agregarHerramientaAlambrica(h.id));
@@ -1522,11 +1886,14 @@ document.addEventListener('DOMContentLoaded', () => {
             tablaHerramientasVacia.style.display = 'none';
             herramientasAlambricasSel.forEach(item => {
                 const subtotal = item.watts * item.cantidad;
+                const detalleConsumo = item.hp
+                    ? `${item.watts.toLocaleString('es-CO')} W <small style="color:var(--text-gray);">(${item.hp} HP)</small>`
+                    : `${item.watts.toLocaleString('es-CO')} W`;
                 const fila = document.createElement('tr');
                 fila.innerHTML = `
                     <td><strong>${item.ref}</strong></td>
                     <td>${item.nombre}</td>
-                    <td>${item.watts.toLocaleString('es-CO')} W</td>
+                    <td>${detalleConsumo}</td>
                     <td>
                         <div class="qty-ctrl">
                             <button type="button" data-accion="menos" data-id="${item.id}">−</button>
@@ -1563,7 +1930,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==================================================================
-       LÓGICA: CATÁLOGO DE SOLDADORES (VERIFICADO Y FUNCIONAL)
+       LÓGICA: CATÁLOGO DE SOLDADORES
        ================================================================== */
     document.querySelectorAll('.marca-chip').forEach(chip => {
         chip.addEventListener('click', () => {
@@ -1637,7 +2004,6 @@ document.addEventListener('DOMContentLoaded', () => {
         renderTablaConjunta();
         actualizarPanelLateral();
 
-        // Mostrar inmediatamente qué generadores son funcionales al seleccionar el soldador
         if (soldadoresSeleccionados.length > 0) {
             ejecutarAnalisisGeneradores(false);
         } else {
@@ -1665,10 +2031,10 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             tablaVacia.style.display = 'none';
             soldadoresSeleccionados.forEach(item => {
-                const detalle = [item.electrodos, item.conexiones].filter(Boolean).join(' / ') || 'Según tabla';
+                const detalle = [item.electrodos, item.conexiones].filter(Boolean).join(' / ') || MSG_DATO_FALTANTE;
                 const gensText = item.generadoresCompatibles.length > 0
                     ? item.generadoresCompatibles.join(', ')
-                    : 'Consultar matriz';
+                    : MSG_DATO_FALTANTE;
                 const fila = document.createElement('tr');
                 fila.innerHTML = `
                     <td><strong>${item.marca}</strong></td>
@@ -1687,14 +2053,43 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==================================================================
-       PANEL LATERAL "TU CONFIGURACIÓN" Y STEPPER
+       CÁLCULO UNIFICADO DE DEMANDA Y PANEL LATERAL
        ================================================================== */
     function obtenerPerdidaActual() {
         if (ciudadSelect.value === 'otra') {
             const alturaManual = parseFloat(alturaManualInput.value);
-            return isNaN(alturaManual) ? 0 : Math.floor(alturaManual / 100);
+            return isNaN(alturaManual) ? 0 : Math.min(60, Math.max(0, Math.round(alturaManual / 100)));
         }
         return ciudades[ciudadSelect.value] || 0;
+    }
+
+    function calcularDemandaConArranque(factor) {
+        if (modoActual === 'herramientas' && herramientasAlambricasSel.length > 0) {
+            const wattsIndividuales = [];
+            herramientasAlambricasSel.forEach(item => {
+                for (let c = 0; c < item.cantidad; c++) wattsIndividuales.push(item.watts);
+            });
+            const baseTotal = wattsIndividuales.reduce((a, b) => a + b, 0);
+
+            // Si el usuario eligió "Sin factor (1.0)", no se aplica ningún factor de seguridad
+            if (factor === 1) {
+                return { base: baseTotal, conArranque: baseTotal };
+            }
+
+            if (chkArranqueEscalonado.checked && wattsIndividuales.length > 1) {
+                wattsIndividuales.sort((a, b) => b - a);
+                const mayor = wattsIndividuales[0];
+                const resto = wattsIndividuales.slice(1).reduce((a, b) => a + b, 0);
+                return {
+                    base: baseTotal,
+                    conArranque: (mayor * factor) + (resto * 1.2)
+                };
+            }
+            return { base: baseTotal, conArranque: baseTotal * factor };
+        }
+
+        const potenciaVal = parseFloat(potenciaInput.value) || 0;
+        return { base: potenciaVal, conArranque: potenciaVal * factor };
     }
 
     function actualizarBadgeAltura() {
@@ -1717,16 +2112,18 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const potenciaVal = parseFloat(potenciaInput.value) || 0;
         const factorChecked = document.querySelector('input[name="tipoCarga"]:checked');
         const factor = factorChecked ? parseFloat(factorChecked.value) : 2.5;
         const perdida = obtenerPerdidaActual();
-        const energiaRequerida = potenciaVal * factor * (1 + perdida / 100);
+        const reduccionFactor = Math.max(0.1, 1 - (perdida / 100));
 
-        sumPotencia.textContent = formatW(potenciaVal);
-        sumFactor.textContent = factor.toFixed(1) + 'x';
-        sumPerdida.textContent = '+' + perdida + '%';
-        sumEnergia.textContent = formatW(energiaRequerida);
+        const { base, conArranque } = calcularDemandaConArranque(factor);
+        const potenciaMinOrigen = conArranque / reduccionFactor;
+
+        sumPotencia.textContent        = formatW(base);
+        sumDemandaArranque.textContent = formatW(conArranque);
+        sumPerdida.textContent         = '-' + perdida + '%';
+        sumEnergia.textContent         = formatW(potenciaMinOrigen);
 
         actualizarBadgeAltura();
         actualizarStepper();
@@ -1766,7 +2163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ==================================================================
-       EVALUACIÓN DE GENERADORES COMPATIBLES
+       EVALUACIÓN DE GENERADORES COMPATIBLES (POTENCIA NOMINAL EXCLUSIVA)
        ================================================================== */
     function esGeneradorFuncionalParaSoldadores(gen) {
         if (soldadoresSeleccionados.length === 0) return false;
@@ -1780,25 +2177,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function ejecutarAnalisisGeneradores(hacerScroll = true) {
-        // MODO 3: SELECCIONAR SOLDADOR DEL CATÁLOGO (Validación directa por matriz de Bogotá D.C.)
+        const soloGeneradores = generadores.filter(g => !esMotosoldadorRef(g.ref, g.tipoTexto));
+
+        // MODO 3: SELECCIONAR SOLDADOR DEL CATÁLOGO
         if (modoActual === 'catalogo') {
             if (soldadoresSeleccionados.length === 0) {
                 alert('Por favor selecciona al menos una referencia de soldador del catálogo.');
                 return;
             }
 
-            const evaluados = generadores.map(gen => {
+            const evaluados = soloGeneradores.map(gen => {
                 const esApto = esGeneradorFuncionalParaSoldadores(gen);
                 return {
                     gen,
                     esApto,
-                    razonesRechazo: esApto ? [] : ['No figura como compatible para la(s) referencia(s) de soldador seleccionada(s)']
+                    razonesRechazo: esApto ? [] : ['No figura como compatible en las pruebas de Bogotá D.C. para el/los soldador(es) elegido(s)']
                 };
             });
 
             evaluados.sort((a, b) => {
                 if (a.esApto !== b.esApto) return a.esApto ? -1 : 1;
-                return a.gen.potencia - b.gen.potencia;
+                const potA = a.gen.potencia || Number.MAX_SAFE_INTEGER;
+                const potB = b.gen.potencia || Number.MAX_SAFE_INTEGER;
+                return potA - potB;
             });
 
             analisisContainer.innerHTML = '';
@@ -1808,31 +2209,34 @@ document.addEventListener('DOMContentLoaded', () => {
             evaluados.forEach(({ gen, esApto, razonesRechazo }) => {
                 const card = document.createElement('div');
                 card.className = `card ${esApto ? 'card-apto' : ''}`;
-
                 const tieneSoldadores = gen.soldadoresFurius.length > 0 || gen.soldadoresElite.length > 0 || gen.soldadoresSweiss.length > 0;
+                const tipoMostrar = esDatoFaltante(gen.tipoTexto) ? MSG_DATO_FALTANTE : gen.tipoTexto;
 
                 card.innerHTML = `
                     <div class="card-header">
                         <img src="${gen.imagenUrl}" alt="${gen.ref}" onerror="this.style.display='none'">
                         <div class="card-body">
-                            <h3>${gen.ref} — ${gen.marca} (${gen.tipoTexto})</h3>
+                            <div class="card-title-row">
+                                <h3>${gen.ref} — ${gen.marca} (${tipoMostrar})</h3>
+                                <span class="badge-tipo-equipo">${tipoMostrar}</span>
+                            </div>
                             <div class="specs-grid">
-                                <div><strong>Potencia nominal:</strong> ${gen.potencia.toLocaleString('es-CO')} W</div>
-                                <div><strong>Potencia máxima:</strong> ${gen.potenciaMaxima.toLocaleString('es-CO')} W</div>
-                                <div><strong>Combustible:</strong> ${gen.combustibleTexto}</div>
-                                <div><strong>Autonomía:</strong> ${gen.autonomiaTexto}</div>
-                                ${gen.motor ? `<div><strong>Motor HP/CC:</strong> ${gen.motor}</div>` : ''}
-                                ${gen.voltaje ? `<div><strong>Voltaje salida:</strong> ${gen.voltaje}</div>` : ''}
-                                ${gen.tanque ? `<div><strong>Cap. tanque:</strong> ${gen.tanque}</div>` : ''}
-                                ${gen.ruido ? `<div><strong>Nivel de ruido:</strong> ${gen.ruido}</div>` : ''}
-                                ${gen.peso ? `<div><strong>Peso:</strong> ${gen.peso}</div>` : ''}
-                                ${gen.rpmTiempos ? `<div><strong>RPM / Tiempos:</strong> ${gen.rpmTiempos}</div>` : ''}
+                                <div><strong>Potencia nominal:</strong> ${renderWattsExcel(gen.potencia)}</div>
+                                <div><strong>Potencia máxima:</strong> ${renderWattsExcel(gen.potenciaMaxima)}</div>
+                                <div><strong>Combustible:</strong> ${renderCampoExcel(gen.combustibleTexto)}</div>
+                                <div><strong>Autonomía:</strong> ${renderCampoExcel(gen.autonomiaTexto)}</div>
+                                <div><strong>Motor HP/CC:</strong> ${renderCampoExcel(gen.motor)}</div>
+                                <div><strong>Voltaje salida:</strong> ${renderCampoExcel(gen.voltaje)}</div>
+                                <div><strong>Cap. tanque:</strong> ${renderCampoExcel(gen.tanque)}</div>
+                                <div><strong>Nivel de ruido:</strong> ${renderCampoExcel(gen.ruido)}</div>
+                                <div><strong>Peso:</strong> ${renderCampoExcel(gen.peso)}</div>
+                                <div><strong>RPM / Tiempos:</strong> ${renderCampoExcel(gen.rpmTiempos)}</div>
                             </div>
 
                             ${(tieneSoldadores || gen.diametrosElectrodo.length > 0 || gen.conexiones.length > 0) ? `
                                 <div class="soldadores-box">
-                                    ${gen.diametrosElectrodo.length > 0 ? `<p><strong>Diámetro de electrodo:</strong> ${gen.diametrosElectrodo.join(' • ')}</p>` : ''}
-                                    ${gen.conexiones.length > 0 ? `<p><strong>Conexión soldadura:</strong> ${gen.conexiones.join(' • ')}</p>` : ''}
+                                    <p><strong>Diámetro de electrodo:</strong> ${gen.diametrosElectrodo.length > 0 ? gen.diametrosElectrodo.join(' • ') : `<span class="dato-faltante">${MSG_DATO_FALTANTE}</span>`}</p>
+                                    <p><strong>Conexión soldadura:</strong> ${gen.conexiones.length > 0 ? gen.conexiones.join(' • ') : `<span class="dato-faltante">${MSG_DATO_FALTANTE}</span>`}</p>
                                     ${gen.soldadoresFurius.length > 0 ? `<p><strong>Compatible FURIUS:</strong> ${gen.soldadoresFurius.join(', ')}</p>` : ''}
                                     ${gen.soldadoresElite.length > 0 ? `<p><strong>Compatible ELITE:</strong> ${gen.soldadoresElite.join(', ')}</p>` : ''}
                                     ${gen.soldadoresSweiss.length > 0 ? `<p><strong>Compatible SWEISS:</strong> ${gen.soldadoresSweiss.join(', ')}</p>` : ''}
@@ -1851,7 +2255,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const listaFuncionales = aptos.map(a => a.gen.ref).join(' • ');
                 recomendacionFinal.innerHTML = `
                     <strong>✅ Generadores funcionales para ${nombresSoldadores}: ${listaFuncionales}</strong><br><br>
-                    <em>Nota técnica: Estos equipos fueron testeados en Bogotá DC.</em>
+                    <em>Nota técnica: Estos equipos fueron testeados en Bogotá DC (2.640 msnm).</em>
                 `;
             } else {
                 recomendacionFinal.innerHTML = `
@@ -1865,15 +2269,15 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // MODOS 1 Y 2: DIGITACIÓN MANUAL O CATÁLOGO DE HERRAMIENTA ALÁMBRICA
-        const potenciaUser = parseFloat(potenciaInput.value);
-        const calidadEl = document.querySelector('input[name="calidad"]:checked');
+        // MODOS 1 Y 2: DIGITACIÓN MANUAL O CATÁLOGO DE HERRAMIENTAS / COMPRESORES
+        const potenciaUser  = parseFloat(potenciaInput.value);
+        const calidadEl     = document.querySelector('input[name="calidad"]:checked');
         const combustibleEl = document.querySelector('input[name="combustible"]:checked');
-        const tipoCargaEl = document.querySelector('input[name="tipoCarga"]:checked');
+        const tipoCargaEl   = document.querySelector('input[name="tipoCarga"]:checked');
 
-        const calidad = calidadEl ? calidadEl.value : '';
-        const combustible = combustibleEl ? combustibleEl.value : '';
-        const horasReq = parseFloat(horasSelect.value);
+        const calidad        = calidadEl ? calidadEl.value : '';
+        const combustible    = combustibleEl ? combustibleEl.value : '';
+        const horasReq       = parseFloat(horasSelect.value);
         const factorPotencia = tipoCargaEl ? parseFloat(tipoCargaEl.value) : 2.5;
 
         if (isNaN(potenciaUser) || potenciaUser <= 0 || !calidad || !combustible || isNaN(horasReq)) {
@@ -1881,40 +2285,49 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        let porcentajeReduccion = 0;
-        if (ciudadSelect.value === 'otra') {
-            const alturaManual = parseFloat(alturaManualInput.value);
-            if (isNaN(alturaManual)) {
-                alert('Ingresa la altura manual cuando seleccionas "Otra ciudad".');
-                return;
-            }
-            porcentajeReduccion = Math.floor(alturaManual / 100);
-        } else {
-            porcentajeReduccion = ciudades[ciudadSelect.value] || 0;
-        }
+        const porcentajeReduccion = obtenerPerdidaActual();
+        const reduccionFactor     = Math.max(0.1, 1 - (porcentajeReduccion / 100));
+        const { conArranque }     = calcularDemandaConArranque(factorPotencia);
+        const potenciaRequerida   = conArranque;
 
-        const potenciaRequerida = potenciaUser * factorPotencia;
-        const reduccionFactor = Math.max(0, 1 - (porcentajeReduccion / 100));
+        const evaluados = soloGeneradores.map(gen => {
+            const tieneNominal     = typeof gen.potencia === 'number' && !isNaN(gen.potencia) && gen.potencia > 0;
+            // Cálculo basado EXCLUSIVAMENTE en potencia nominal (potenciaMaxima nunca interviene)
+            const potenciaEfectiva = tieneNominal ? Math.round(gen.potencia * reduccionFactor) : null;
+            const porcentajeCarga  = (potenciaEfectiva && potenciaEfectiva > 0)
+                ? Math.round((potenciaRequerida / potenciaEfectiva) * 100)
+                : 999;
 
-        const evaluados = generadores.map(gen => {
-            const potenciaEfectiva = Math.round(gen.potencia * reduccionFactor);
-
-            const matchInversor = (calidad === 'inversor' && gen.inversor) || (calidad === 'normal');
+            const matchInversor    = (calidad === 'inversor' && gen.inversor) || (calidad === 'normal');
             const matchCombustible = gen.combustible === combustible;
-            const matchHoras = gen.horas >= horasReq;
-            const matchPotencia = potenciaEfectiva >= potenciaRequerida;
+            const matchHoras       = (gen.horas !== null && !isNaN(gen.horas)) ? (gen.horas >= horasReq) : false;
+            const matchPotencia    = tieneNominal && (potenciaEfectiva >= potenciaRequerida);
 
             const esApto = matchInversor && matchCombustible && matchHoras && matchPotencia;
 
             const razonesRechazo = [];
-            if (!matchPotencia) razonesRechazo.push(`Potencia efectiva insuficiente en esta altitud (${potenciaEfectiva.toLocaleString('es-CO')} W < ${Math.round(potenciaRequerida).toLocaleString('es-CO')} W requeridos)`);
+            if (!tieneNominal) {
+                razonesRechazo.push(`Potencia nominal: ${MSG_DATO_FALTANTE}`);
+            } else if (!matchPotencia) {
+                razonesRechazo.push(`Potencia nominal efectiva insuficiente en esta altitud (${potenciaEfectiva.toLocaleString('es-CO')} W < ${Math.round(potenciaRequerida).toLocaleString('es-CO')} W requeridos)`);
+            }
             if (!matchInversor) razonesRechazo.push('No es tecnología Inverter');
-            if (!matchCombustible) razonesRechazo.push(`Combustible distinto (${gen.combustibleTexto})`);
-            if (!matchHoras) razonesRechazo.push(`Autonomía menor a la requerida (${gen.autonomiaTexto})`);
+            if (!matchCombustible) {
+                razonesRechazo.push(esDatoFaltante(gen.combustibleTexto)
+                    ? `Combustible: ${MSG_DATO_FALTANTE}`
+                    : `Combustible distinto (${gen.combustibleTexto})`);
+            }
+            if (!matchHoras) {
+                razonesRechazo.push((gen.horas === null || isNaN(gen.horas))
+                    ? `Autonomía: ${MSG_DATO_FALTANTE}`
+                    : `Autonomía menor a la requerida (${gen.autonomiaTexto})`);
+            }
 
             return {
                 gen,
+                tieneNominal,
                 potenciaEfectiva,
+                porcentajeCarga,
                 esApto,
                 razonesRechazo
             };
@@ -1922,34 +2335,54 @@ document.addEventListener('DOMContentLoaded', () => {
 
         evaluados.sort((a, b) => {
             if (a.esApto !== b.esApto) return a.esApto ? -1 : 1;
-            return a.potenciaEfectiva - b.potenciaEfectiva;
+            const efA = a.potenciaEfectiva !== null ? a.potenciaEfectiva : Number.MAX_SAFE_INTEGER;
+            const efB = b.potenciaEfectiva !== null ? b.potenciaEfectiva : Number.MAX_SAFE_INTEGER;
+            return efA - efB;
         });
 
         analisisContainer.innerHTML = '';
         const aptos = evaluados.filter(e => e.esApto);
 
-        evaluados.forEach(({ gen, potenciaEfectiva, esApto, razonesRechazo }) => {
+        evaluados.forEach(({ gen, tieneNominal, potenciaEfectiva, porcentajeCarga, esApto, razonesRechazo }) => {
             const card = document.createElement('div');
             card.className = `card ${esApto ? 'card-apto' : ''}`;
+            const tipoMostrar = esDatoFaltante(gen.tipoTexto) ? MSG_DATO_FALTANTE : gen.tipoTexto;
+
+            const anchoBarra = tieneNominal ? Math.min(100, porcentajeCarga) : 0;
+            const colorBarra = !tieneNominal ? '#d97706' : (porcentajeCarga <= 80 ? '#16a34a' : (porcentajeCarga <= 100 ? '#d97706' : '#e0463c'));
+            const textoZona  = !tieneNominal ? MSG_DATO_FALTANTE : (porcentajeCarga <= 80 ? 'Zona óptima de trabajo' : (porcentajeCarga <= 100 ? 'Capacidad justa (alta carga)' : 'Sobrecarga en altitud'));
 
             card.innerHTML = `
                 <div class="card-header">
                     <img src="${gen.imagenUrl}" alt="${gen.ref}" onerror="this.style.display='none'">
                     <div class="card-body">
-                        <h3>${gen.ref} — ${gen.marca} (${gen.tipoTexto})</h3>
+                        <div class="card-title-row">
+                            <h3>${gen.ref} — ${gen.marca} (${tipoMostrar})</h3>
+                            <span class="badge-tipo-equipo">${tipoMostrar}</span>
+                        </div>
                         <div class="specs-grid">
-                            <div><strong>Potencia nominal:</strong> ${gen.potencia.toLocaleString('es-CO')} W</div>
-                            <div><strong>Potencia máxima:</strong> ${gen.potenciaMaxima.toLocaleString('es-CO')} W</div>
-                            <div><strong>Pot. efectiva (-${porcentajeReduccion}% altura):</strong> ${potenciaEfectiva.toLocaleString('es-CO')} W</div>
-                            <div><strong>Potencia requerida:</strong> ${Math.round(potenciaRequerida).toLocaleString('es-CO')} W</div>
-                            <div><strong>Combustible:</strong> ${gen.combustibleTexto}</div>
-                            <div><strong>Autonomía:</strong> ${gen.autonomiaTexto}</div>
-                            ${gen.motor ? `<div><strong>Motor HP/CC:</strong> ${gen.motor}</div>` : ''}
-                            ${gen.voltaje ? `<div><strong>Voltaje salida:</strong> ${gen.voltaje}</div>` : ''}
-                            ${gen.tanque ? `<div><strong>Cap. tanque:</strong> ${gen.tanque}</div>` : ''}
-                            ${gen.ruido ? `<div><strong>Nivel de ruido:</strong> ${gen.ruido}</div>` : ''}
-                            ${gen.peso ? `<div><strong>Peso:</strong> ${gen.peso}</div>` : ''}
-                            ${gen.rpmTiempos ? `<div><strong>RPM / Tiempos:</strong> ${gen.rpmTiempos}</div>` : ''}
+                            <div><strong>Potencia nominal:</strong> ${renderWattsExcel(gen.potencia)}</div>
+                            <div><strong>Potencia máxima:</strong> ${renderWattsExcel(gen.potenciaMaxima)}</div>
+                            <div><strong>Pot. nominal efectiva (-${porcentajeReduccion}% altura):</strong> ${tieneNominal ? `${potenciaEfectiva.toLocaleString('es-CO')} W` : `<span class="dato-faltante">${MSG_DATO_FALTANTE}</span>`}</div>
+                            <div><strong>Demanda requerida:</strong> ${Math.round(potenciaRequerida).toLocaleString('es-CO')} W</div>
+                            <div><strong>Combustible:</strong> ${renderCampoExcel(gen.combustibleTexto)}</div>
+                            <div><strong>Autonomía:</strong> ${renderCampoExcel(gen.autonomiaTexto)}</div>
+                            <div><strong>Motor HP/CC:</strong> ${renderCampoExcel(gen.motor)}</div>
+                            <div><strong>Voltaje salida:</strong> ${renderCampoExcel(gen.voltaje)}</div>
+                            <div><strong>Cap. tanque:</strong> ${renderCampoExcel(gen.tanque)}</div>
+                            <div><strong>Nivel de ruido:</strong> ${renderCampoExcel(gen.ruido)}</div>
+                            <div><strong>Peso:</strong> ${renderCampoExcel(gen.peso)}</div>
+                            <div><strong>RPM / Tiempos:</strong> ${renderCampoExcel(gen.rpmTiempos)}</div>
+                        </div>
+
+                        <div class="load-meter">
+                            <div class="load-meter-top">
+                                <span>Nivel de carga operativa (sobre nominal): ${tieneNominal ? porcentajeCarga + '%' : MSG_DATO_FALTANTE}</span>
+                                <span style="color:${colorBarra};">${textoZona}</span>
+                            </div>
+                            <div class="load-bar">
+                                <div class="load-bar-fill" style="width:${anchoBarra}%; background:${colorBarra};"></div>
+                            </div>
                         </div>
 
                         <p class="${esApto ? 'apto' : 'no-apto'}">${esApto ? '✔ APTO PARA TU OPERACIÓN' : '✘ NO APTO'}</p>
@@ -1964,9 +2397,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const optimo = aptos[0];
             const alternativas = aptos.slice(1).map(a => a.gen.ref);
             recomendacionFinal.innerHTML = `
-                <strong>✅ Opción óptima recomendada: ${optimo.gen.ref}</strong> (${optimo.potenciaEfectiva.toLocaleString('es-CO')} W efectivos en la altitud seleccionada).<br>
+                <strong>✅ Opción óptima recomendada: ${optimo.gen.ref}</strong> (${optimo.potenciaEfectiva.toLocaleString('es-CO')} W nominales efectivos en la altitud seleccionada — carga operativa del ${optimo.porcentajeCarga}%).<br>
                 ${alternativas.length > 0 ? `<strong>Alternativas con mayor reserva de potencia:</strong> ${alternativas.join(' • ')}<br><br>` : '<br>'}
-                Todos los modelos marcados en verde cumplen con la potencia ajustada por altura, autonomía, tipo de combustible y factor de arranque.
+                Todos los modelos marcados en verde cumplen con la potencia nominal ajustada por altura, autonomía, tipo de combustible y factor de carga.
             `;
         } else {
             recomendacionFinal.innerHTML = `
